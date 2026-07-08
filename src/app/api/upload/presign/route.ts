@@ -6,28 +6,13 @@ import { z } from "zod";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { getR2Client, getR2BucketName, getPublicUrl } from "@/lib/r2";
-
-const ALLOWED_CONTENT_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/gif",
-  "video/mp4",
-  "video/quicktime",
-  "audio/mpeg",
-  "audio/mp4",
-  "audio/wav",
-];
+import { ALLOWED_UPLOAD_CONTENT_TYPES, sanitizeFileName } from "@/lib/upload-shared";
 
 const presignSchema = z.object({
   fileName: z.string().min(1),
-  contentType: z.enum(ALLOWED_CONTENT_TYPES as [string, ...string[]]),
+  contentType: z.enum(ALLOWED_UPLOAD_CONTENT_TYPES),
   invitationId: z.string().min(1),
 });
-
-function sanitizeFileName(fileName: string) {
-  return fileName.replace(/[^a-zA-Z0-9.\-_]/g, "_").slice(-100);
-}
 
 export async function POST(request: Request) {
   const session = await getServerSession(authOptions);

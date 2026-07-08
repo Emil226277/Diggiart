@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { requireAdminSession } from "@/lib/admin-auth";
-import { demoThemeSchema } from "@/lib/demo-theme";
+import { createSectionFromType, type BuilderThemeSchema } from "@/lib/builder-schema";
 
 const createSchema = z.object({
   name: z.string().min(1),
@@ -38,12 +38,17 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Geçersiz istek" }, { status: 400 });
   }
 
+  const starterSchema: BuilderThemeSchema = {
+    version: 1,
+    sections: [createSectionFromType("hero", 0)],
+  };
+
   const theme = await prisma.theme.create({
     data: {
       name: parsed.data.name,
       slug: slugify(parsed.data.name),
       status: "draft",
-      schema: demoThemeSchema as unknown as Prisma.InputJsonValue,
+      schema: starterSchema as unknown as Prisma.InputJsonValue,
     },
   });
 

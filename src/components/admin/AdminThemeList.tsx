@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 interface AdminTheme {
   id: string;
@@ -17,6 +19,7 @@ const statusLabel: Record<string, string> = {
 };
 
 export function AdminThemeList({ initialThemes }: { initialThemes: AdminTheme[] }) {
+  const router = useRouter();
   const [themes, setThemes] = useState(initialThemes);
   const [newName, setNewName] = useState("");
   const [creating, setCreating] = useState(false);
@@ -34,8 +37,8 @@ export function AdminThemeList({ initialThemes }: { initialThemes: AdminTheme[] 
 
     if (res.ok) {
       const theme = await res.json();
-      setThemes([theme, ...themes]);
-      setNewName("");
+      router.push(`/admin/themes/${theme.id}/edit`);
+      return;
     }
     setCreating(false);
   }
@@ -89,14 +92,22 @@ export function AdminThemeList({ initialThemes }: { initialThemes: AdminTheme[] 
                 </span>
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => toggleStatus(theme)}
-              disabled={theme.status === "archived"}
-              className="rounded-full border border-ink/15 px-4 py-2 text-sm hover:bg-ink/5 disabled:opacity-50"
-            >
-              {theme.status === "published" ? "Taslağa Al" : "Yayınla"}
-            </button>
+            <div className="flex gap-2">
+              <Link
+                href={`/admin/themes/${theme.id}/edit`}
+                className="rounded-full bg-brand-500 px-4 py-2 text-sm text-white hover:bg-brand-600"
+              >
+                Düzenle
+              </Link>
+              <button
+                type="button"
+                onClick={() => toggleStatus(theme)}
+                disabled={theme.status === "archived"}
+                className="rounded-full border border-ink/15 px-4 py-2 text-sm hover:bg-ink/5 disabled:opacity-50"
+              >
+                {theme.status === "published" ? "Taslağa Al" : "Yayınla"}
+              </button>
+            </div>
           </div>
         ))}
       </div>

@@ -1,0 +1,156 @@
+"use client";
+
+import type { CSSProperties } from "react";
+import type { BuilderThemeSchema, Section, SectionBackground } from "@/lib/builder-schema";
+import { getCanvasWidth, type DeviceView } from "@/lib/canvas";
+import { getDemoBoundData, type BoundData } from "@/lib/demo-bound-data";
+import { ElementContent } from "@/components/theme-elements";
+
+export interface ThemeRendererProps {
+  schema: BuilderThemeSchema;
+  /** boundTo alanlarını doldurmak için müşteri (veya demo) verisi. */
+  data?: BoundData;
+  /** true ise elementler tıklanabilir hale gelir (admin builder canvas'ı için). */
+  editable?: boolean;
+  device?: DeviceView;
+  /** editable=true iken seçili elementi vurgulamak için (seçim state'i builder'da tutulur). */
+  selectedElementId?: string | null;
+  onElementSelect?: (sectionId: string, elementId: string) => void;
+  className?: string;
+}
+
+/**
+ * Saf render fonksiyonu: schema + data alır, section/element'leri
+ * elements[].position değerlerine göre mutlak konumlandırarak render eder.
+ * Seçim/sürükleme mantığı barındırmaz — bunlar builder tarafında tutulur.
+ */
+export function ThemeRenderer({
+  schema,
+  data,
+  editable = false,
+  device = "desktop",
+  selectedElementId = null,
+  onElementSelect,
+  className,
+}: ThemeRendererProps) {
+  const boundData = data ?? getDemoBoundData();
+  const canvasWidth = getCanvasWidth(device);
+
+  const visibleSections = schema.sections
+    .filter((section) => !section.hidden)
+    .sort((a, b) => a.order - b.order);
+
+  return (
+    <div className={className} style={{ width: canvasWidth, maxWidth: "100%" }}>
+      {visibleSections.map((section) => (
+        <SectionRenderer
+          key={section.id}
+          section={section}
+          data={boundData}
+          editable={editable}
+          device={device}
+          selectedElementId={selectedElementId}
+          onElementSelect={onElementSelect}
+        />
+      ))}
+    </div>
+  );
+}
+
+function getBackgroundStyle(background: SectionBackground): CSSProperties {
+  if (background.type === "image") {
+    return {
+      backgroundImage: background.value ? `url(${background.value})` : undefined,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+    };
+  }
+  if (background.type === "color") {
+    return { backgroundColor: background.value || "#ffffff" };
+  }
+  return {};
+}
+
+function SectionRenderer({
+  section,
+  data,
+  editable,
+  device,
+  selectedElementId,
+  onElementSelect,
+}: {
+  section: Section;
+  data: BoundData;
+  editable: boolean;
+  device: DeviceView;
+  selectedElementId: string | null;
+  onElementSelect?: (sectionId: string, elementId: string) => void;
+}) {
+  const Tag = section.type === "footer" ? "footer" : "section";
+  const isVideoBackground = section.background.type === "video" && section.background.value;
+
+  return (
+    <Tag
+      data-section-id={section.id}
+      style={{
+        position: "relative",
+        height: section.height || "100vh",
+        overflow: "hidden",
+        ...getBackgroundStyle(section.background),
+      }}
+    >
+      {isVideoBackground && (
+        <video
+          src={section.background.value}
+          autoPlay
+          muted
+          loop
+          playsInline
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            zIndex: 0,
+          }}
+        />
+      )}
+      {section.elements
+        .filter((element) => !(device === "mobile" && element.hideOnMobile))
+        .map((element) => {
+          const { position } = element;
+          const selected = editable && selectedElementId === element.id;
+
+          return (
+            <div
+              key={element.id}
+              data-element-id={element.id}
+              onClick={
+                editable
+                  ? (event) => {
+                      event.stopPropagation();
+                      onElementSelect?.(section.id, element.id);
+                    }
+                  : undefined
+              }
+              style={{
+                position: "absolute",
+                left: position.x,
+                top: position.y,
+                width: position.width,
+                height: position.height,
+                transform: position.rotate ? `rotate(${position.rotate}deg)` : undefined,
+                zIndex: position.zIndex,
+                cursor: editable ? "pointer" : undefined,
+                outline: selected ? "2px solid #c94a5c" : undefined,
+                outlineOffset: selected ? 2 : undefined,
+              }}
+            >
+              <ElementContent element={element} data={data} editable={editable} />
+            </div>
+          );
+        })}
+    </Tag>
+  );
+}

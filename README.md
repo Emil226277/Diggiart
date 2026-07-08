@@ -8,8 +8,19 @@ self-host edilir.
 
 - `/` — herkese açık ana sayfa
 - `/onboarding`, `/dashboard`, `/invite/[slug]` — müşteri tarafı
-- `/admin/themes` — admin tema yönetimi (detaylı blok editörü ayrı bir
-  aşamada eklenecek)
+- `/admin/themes` — tema listesi
+- `/admin/themes/[id]/edit` — serbest sürükle-bırak tema builder'ı (bölümler,
+  elementler, canvas, sağ panel özellik editörü, undo/redo, otomatik kaydetme,
+  yayınlama)
+
+> **Not:** Admin builder, `Theme.schema`'yı section/element tabanlı, serbest
+> konumlandırmalı yeni bir JSON formatında üretir (`src/lib/builder-schema.ts`).
+> Müşteri tarafı (`/onboarding` önizlemesi, `/invite/[slug]`) henüz eski
+> blok-tabanlı `ThemeSchema` formatını (`src/types/theme.ts`) kullanıyor —
+> builder ile oluşturup yayınladığınız yeni temalar müşteri tarafında henüz
+> doğru render edilmez. Bu iki tarafın birleştirilmesi ayrı bir aşamada
+> yapılacak; o zamana kadar müşteri akışını test etmek için seed'deki
+> "Zarif Bahçe" temasını kullanın.
 
 ## Yerel geliştirme
 
