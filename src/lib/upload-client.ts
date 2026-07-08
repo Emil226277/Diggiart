@@ -1,0 +1,37 @@
+export interface UploadResult {
+  storageKey: string;
+  publicUrl: string;
+}
+
+/**
+ * Presigned URL alır ve dosyayı doğrudan R2'ye yükler (sunucu üzerinden geçmez).
+ */
+export async function uploadFileToR2(file: File, invitationId: string): Promise<UploadResult> {
+  const presignRes = await fetch("/api/upload/presign", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      fileName: file.name,
+      contentType: file.type,
+      invitationId,
+    }),
+  });
+
+  if (!presignRes.ok) {
+    throw new Error("Presigned URL alınamadı");
+  }
+
+  const { uploadUrl, storageKey, publicUrl } = await presignRes.json();
+
+  const uploadRes = await fetch(uploadUrl, {
+    method: "PUT",
+    headers: { "Content-Type": file.type },
+    body: file,
+  });
+
+  if (!uploadRes.ok) {
+    throw new Error("Dosya R2'ye yüklenemedi");
+  }
+
+  return { storageKey, publicUrl };
+}

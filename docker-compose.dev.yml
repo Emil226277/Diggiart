@@ -1,0 +1,27 @@
+version: "3.9"
+
+# Yerel geliştirme: sadece Postgres'i container'da çalıştırır.
+# Next.js dev server'ı host makinede "npm run dev" ile ayrı çalıştırılır.
+#
+# Kullanım: docker compose -f docker-compose.dev.yml up -d
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: diggiart
+      POSTGRES_PASSWORD: diggiart_dev_password
+      POSTGRES_DB: diggiart
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U diggiart"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_dev_data:

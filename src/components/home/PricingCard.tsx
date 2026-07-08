@@ -1,0 +1,40 @@
+import Link from "next/link";
+
+const included = [
+  "Sınırsız davetli linki",
+  "Tüm temalara erişim",
+  "RSVP yönetim paneli",
+  "Fotoğraf ve müzik yükleme",
+];
+
+export function PricingCard({ formattedPrice }: { formattedPrice: string }) {
+  return (
+    <section id="pricing" className="bg-brand-50 py-24">
+      <div className="mx-auto max-w-md px-6">
+        <div className="rounded-3xl border border-brand-200 bg-white p-10 text-center shadow-sm">
+          <h2 className="font-serif text-2xl text-ink">Tek Fiyat</h2>
+          <p className="mt-4 font-serif text-5xl text-brand-600">{formattedPrice}</p>
+          <p className="mt-1 text-sm text-ink/50">Tek seferlik ödeme, gizli ücret yok</p>
+
+          <ul className="mt-8 space-y-3 text-left">
+            {included.map((item) => (
+              <li key={item} className="flex items-center gap-3 text-sm text-ink/70">
+                <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-600">
+                  ✓
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <Link
+            href="/onboarding"
+            className="mt-8 block w-full rounded-full bg-brand-500 px-6 py-3.5 font-medium text-white transition hover:bg-brand-600"
+          >
+            Davetiyeni Oluştur
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

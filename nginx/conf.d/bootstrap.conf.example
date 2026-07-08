@@ -1,0 +1,24 @@
+# İlk SSL sertifikası alınmadan ÖNCE kullanılacak geçici, HTTP-only config.
+# README'deki "İlk SSL kurulumu" adımına bakın:
+#   1) bu dosyayı default.conf olarak kopyalayın
+#   2) nginx'i başlatın
+#   3) certbot ile sertifika alın
+#   4) default.conf.template'i DOMAIN_PLACEHOLDER'ı değiştirerek default.conf
+#      olarak tekrar kopyalayın ve nginx'i reload edin
+
+server {
+    listen 80;
+    server_name DOMAIN_PLACEHOLDER www.DOMAIN_PLACEHOLDER;
+
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        proxy_pass http://app:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}
