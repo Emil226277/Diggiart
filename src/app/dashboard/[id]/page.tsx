@@ -5,6 +5,7 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { RsvpTable } from "@/components/dashboard/RsvpTable";
 import { CopyLinkButton } from "@/components/dashboard/CopyLinkButton";
+import { QrCodeCard } from "@/components/dashboard/QrCodeCard";
 
 export const dynamic = "force-dynamic";
 
@@ -34,7 +35,7 @@ export default async function InvitationDashboardPage({ params }: { params: { id
         ← Davetiyelerim
       </Link>
 
-      <div className="mt-4 mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="mt-4 mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
           <h1 className="font-serif text-3xl text-ink">
             {invitation.brideName} &amp; {invitation.groomName}
@@ -42,8 +43,17 @@ export default async function InvitationDashboardPage({ params }: { params: { id
           <p className="mt-1 text-sm text-ink/50">
             {invitation.rsvps.length} yanıt · {totalGuests} katılımcı
           </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <CopyLinkButton url={inviteUrl} />
+            <Link
+              href={`/dashboard/${invitation.id}/edit`}
+              className="rounded-full border border-ink/15 px-5 py-2.5 text-sm font-medium hover:bg-ink/5"
+            >
+              Düzenle
+            </Link>
+          </div>
         </div>
-        <CopyLinkButton url={inviteUrl} />
+        <QrCodeCard url={inviteUrl} />
       </div>
 
       <RsvpTable rsvps={invitation.rsvps} coupleNames={`${invitation.brideName}-${invitation.groomName}`} />

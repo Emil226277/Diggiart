@@ -1,15 +1,22 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import type { BuilderThemeSchema, Section, SectionBackground } from "@/lib/builder-schema";
+import type { BuilderThemeSchema, Section, SectionBackground, ThemeElement } from "@/lib/builder-schema";
 import { getCanvasWidth, type DeviceView } from "@/lib/canvas";
 import { getDemoBoundData, type BoundData } from "@/lib/demo-bound-data";
 import { ElementContent } from "@/components/theme-elements";
+
+export interface ElementStyleOverride {
+  color?: string;
+  fontFamily?: string;
+}
 
 export interface ThemeRendererProps {
   schema: BuilderThemeSchema;
   /** boundTo alanlarını doldurmak için müşteri (veya demo) verisi. */
   data?: BoundData;
+  /** Müşterinin özelleştirdiği elementler — { [elementId]: { color?, fontFamily? } }. */
+  customStyles?: Record<string, ElementStyleOverride> | null;
   /** true ise elementler tıklanabilir hale gelir (admin builder canvas'ı için). */
   editable?: boolean;
   device?: DeviceView;
@@ -27,6 +34,7 @@ export interface ThemeRendererProps {
 export function ThemeRenderer({
   schema,
   data,
+  customStyles,
   editable = false,
   device = "desktop",
   selectedElementId = null,
@@ -47,6 +55,7 @@ export function ThemeRenderer({
           key={section.id}
           section={section}
           data={boundData}
+          customStyles={customStyles}
           editable={editable}
           device={device}
           selectedElementId={selectedElementId}
@@ -55,6 +64,24 @@ export function ThemeRenderer({
       ))}
     </div>
   );
+}
+
+/** Element.style'ı, varsa müşterinin customStyles override'ıyla birleştirir. */
+function applyCustomStyle(
+  element: ThemeElement,
+  customStyles: Record<string, ElementStyleOverride> | null | undefined,
+): ThemeElement {
+  const override = customStyles?.[element.id];
+  if (!override) return element;
+
+  return {
+    ...element,
+    style: {
+      ...element.style,
+      ...(override.color ? { color: override.color, fill: override.color, iconColor: override.color } : {}),
+      ...(override.fontFamily ? { fontFamily: override.fontFamily } : {}),
+    },
+  };
 }
 
 function getBackgroundStyle(background: SectionBackground): CSSProperties {
@@ -74,6 +101,7 @@ function getBackgroundStyle(background: SectionBackground): CSSProperties {
 function SectionRenderer({
   section,
   data,
+  customStyles,
   editable,
   device,
   selectedElementId,
@@ -81,6 +109,7 @@ function SectionRenderer({
 }: {
   section: Section;
   data: BoundData;
+  customStyles?: Record<string, ElementStyleOverride> | null;
   editable: boolean;
   device: DeviceView;
   selectedElementId: string | null;
@@ -118,7 +147,8 @@ function SectionRenderer({
       )}
       {section.elements
         .filter((element) => !(device === "mobile" && element.hideOnMobile))
-        .map((element) => {
+        .map((rawElement) => {
+          const element = applyCustomStyle(rawElement, customStyles);
           const { position } = element;
           const selected = editable && selectedElementId === element.id;
 

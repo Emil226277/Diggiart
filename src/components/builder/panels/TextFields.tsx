@@ -1,8 +1,8 @@
 "use client";
 
 import type { ElementStyle } from "@/lib/builder-schema";
+import { AVAILABLE_FONTS } from "@/lib/fonts";
 
-const FONTS = ["Inter", "Cormorant Garamond", "Playfair Display", "Great Vibes", "Montserrat", "Georgia"];
 const inputClass =
   "w-full rounded-md border border-ink/15 px-2.5 py-1.5 text-sm outline-none focus:border-brand-500";
 
@@ -22,7 +22,7 @@ export function TextFields({
           value={style.fontFamily ?? "Inter"}
           onChange={(e) => onChange({ fontFamily: e.target.value })}
         >
-          {FONTS.map((f) => (
+          {AVAILABLE_FONTS.map((f) => (
             <option key={f} value={f}>
               {f}
             </option>

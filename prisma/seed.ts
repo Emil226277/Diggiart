@@ -1,9 +1,125 @@
 import { PrismaClient, type Prisma } from "@prisma/client";
 import bcrypt from "bcryptjs";
-import { demoThemeSchema } from "../src/lib/demo-theme";
+import type { BuilderThemeSchema, ThemeElement } from "../src/lib/builder-schema";
 
 const prisma = new PrismaClient();
-const themeSchemaJson = demoThemeSchema as unknown as Prisma.InputJsonValue;
+
+function text(
+  id: string,
+  boundTo: string | null,
+  content: string,
+  x: number,
+  y: number,
+  width: number,
+  fontSize: number,
+  extra: Partial<ThemeElement["style"]> = {},
+): ThemeElement {
+  return {
+    id,
+    type: "text",
+    boundTo,
+    content,
+    src: "",
+    href: "",
+    position: { x, y, width, height: fontSize * 1.6, rotate: 0, zIndex: 1 },
+    style: {
+      fontFamily: "Cormorant Garamond",
+      fontSize,
+      color: "#2b2320",
+      fontWeight: 400,
+      align: "center",
+      ...extra,
+    },
+    customerPermissions: { canEditColor: true, canEditFont: false },
+    hideOnMobile: false,
+  };
+}
+
+function image(id: string, boundTo: string, x: number, y: number, width: number, height: number): ThemeElement {
+  return {
+    id,
+    type: "image",
+    boundTo,
+    content: "",
+    src: "",
+    href: "",
+    position: { x, y, width, height, rotate: 0, zIndex: 1 },
+    style: { objectFit: "cover", borderRadius: 8 },
+    customerPermissions: {},
+    hideOnMobile: false,
+  };
+}
+
+const seedThemeSchema: BuilderThemeSchema = {
+  version: 1,
+  sections: [
+    {
+      id: "sec_hero",
+      type: "hero",
+      order: 0,
+      hidden: false,
+      background: { type: "color", value: "#faf6f0" },
+      height: "100vh",
+      elements: [
+        text("el_hero_subtitle", null, "Düğünümüze davetlisiniz", 420, 260, 600, 20, { color: "#a8354a" }),
+        text("el_hero_bride", "brideName", "Gelin", 220, 310, 400, 64),
+        text("el_hero_amp", null, "&", 690, 320, 60, 40),
+        text("el_hero_groom", "groomName", "Damat", 820, 310, 400, 64),
+        text("el_hero_date", "weddingDate", "Tarih", 420, 440, 600, 22),
+        text("el_hero_venue", "venueName", "Mekan", 420, 480, 600, 18, { fontWeight: 300 }),
+      ],
+    },
+    {
+      id: "sec_story",
+      type: "blank",
+      order: 1,
+      hidden: false,
+      background: { type: "color", value: "#ffffff" },
+      height: "60vh",
+      elements: [
+        text("el_story_title", null, "Hikayemiz", 520, 80, 400, 36, { color: "#a8354a" }),
+        text("el_story_body", "storyText", "Hikaye metni", 320, 160, 800, 22, {
+          fontFamily: "Inter",
+          fontWeight: 300,
+          lineHeight: 1.6,
+        }),
+      ],
+    },
+    {
+      id: "sec_gallery",
+      type: "gallery",
+      order: 2,
+      hidden: false,
+      background: { type: "color", value: "#faf6f0" },
+      height: "70vh",
+      elements: [
+        text("el_gallery_title", null, "Anılarımız", 520, 40, 400, 32, { color: "#a8354a" }),
+        image("el_gallery_1", "photo_1", 80, 120, 400, 400),
+        image("el_gallery_2", "photo_2", 520, 120, 400, 400),
+        image("el_gallery_3", "photo_3", 960, 120, 400, 400),
+      ],
+    },
+    {
+      id: "sec_footer",
+      type: "footer",
+      order: 3,
+      hidden: false,
+      background: { type: "color", value: "#2b2320" },
+      height: "30vh",
+      elements: [
+        text("el_footer_bride", "brideName", "Gelin", 480, 60, 180, 28, { color: "#faf6f0" }),
+        text("el_footer_amp", null, "&", 660, 66, 40, 24, { color: "#faf6f0" }),
+        text("el_footer_groom", "groomName", "Damat", 700, 60, 180, 28, { color: "#faf6f0" }),
+        text("el_footer_note", null, "Sizi aramızda görmek isteriz", 420, 110, 600, 16, {
+          color: "#faf6f0",
+          fontWeight: 300,
+        }),
+      ],
+    },
+  ],
+};
+
+const themeSchemaJson = seedThemeSchema as unknown as Prisma.InputJsonValue;
 
 async function main() {
   const adminPasswordHash = await bcrypt.hash("admin12345", 12);
@@ -56,10 +172,14 @@ async function main() {
       groomName: "Kaan",
       weddingDate: new Date("2026-09-20T18:00:00.000Z"),
       venueName: "Bahçe Davet Salonu",
-      venueAddress: "Sarıyer, İstanbul",
+      venueAddress: "Maslak Mahallesi, Sarıyer, İstanbul",
       storyText: "2019 yılında bir arkadaş buluşmasında tanıştık ve o günden beri ayrılmadık.",
       language: "tr",
-      customStyles: { primaryColor: "#c94a5c", font: "Cormorant Garamond" },
+      customStyles: {},
+      musicUrl: null,
+      giftEnabled: true,
+      giftIban: "TR33 0006 1005 1978 6457 8413 26",
+      giftAccountHolder: "Elif Yılmaz",
       status: "published",
       publishedAt: new Date(),
       timelineItems: {

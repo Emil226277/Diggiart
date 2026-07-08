@@ -61,30 +61,19 @@ export default async function DashboardPage() {
                 </p>
               </div>
               <div className="flex gap-3">
-                {inv.status === "draft" ? (
-                  <Link
-                    href={`/onboarding?invitationId=${inv.id}`}
-                    className="rounded-full border border-ink/15 px-4 py-2 text-sm hover:bg-ink/5"
-                  >
-                    Devam Et
-                  </Link>
-                ) : (
-                  <>
-                    <Link
-                      href={`/invite/${inv.slug}`}
-                      target="_blank"
-                      className="rounded-full border border-ink/15 px-4 py-2 text-sm hover:bg-ink/5"
-                    >
-                      Görüntüle
-                    </Link>
-                    <Link
-                      href={`/dashboard/${inv.id}`}
-                      className="rounded-full bg-brand-500 px-4 py-2 text-sm text-white hover:bg-brand-600"
-                    >
-                      RSVP&apos;ler
-                    </Link>
-                  </>
-                )}
+                <Link
+                  href={`/invite/${inv.slug}`}
+                  target="_blank"
+                  className="rounded-full border border-ink/15 px-4 py-2 text-sm hover:bg-ink/5"
+                >
+                  Görüntüle
+                </Link>
+                <Link
+                  href={`/dashboard/${inv.id}`}
+                  className="rounded-full bg-brand-500 px-4 py-2 text-sm text-white hover:bg-brand-600"
+                >
+                  Yönet
+                </Link>
               </div>
             </div>
           ))}

@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export default async function OnboardingPage({
   searchParams,
 }: {
-  searchParams: { theme?: string; invitationId?: string };
+  searchParams: { theme?: string };
 }) {
   const themes = await prisma.theme.findMany({
     where: { status: "published" },
@@ -16,11 +16,10 @@ export default async function OnboardingPage({
   });
 
   return (
-    <main className="mx-auto min-h-screen max-w-4xl px-6 py-12">
+    <main className="mx-auto min-h-screen max-w-5xl px-6 py-12">
       <OnboardingWizard
         themes={themes}
         presetThemeSlug={searchParams.theme}
-        resumeInvitationId={searchParams.invitationId}
         formattedPrice={getFormattedPrice()}
       />
     </main>

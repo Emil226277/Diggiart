@@ -7,20 +7,38 @@ self-host edilir.
 ## Proje yapısı
 
 - `/` — herkese açık ana sayfa
-- `/onboarding`, `/dashboard`, `/invite/[slug]` — müşteri tarafı
+- `/onboarding` — 4 adımlı müşteri sihirbazı (tema → bilgiler → önizle → öde).
+  Tüm adım verisi zustand ile sadece tarayıcıda tutulur; ödeme onaylanana
+  kadar veritabanına hiçbir şey yazılmaz. İlk 3 adım misafir olarak da
+  gezilebilir, hesap oluşturma/giriş sadece 4. adımda (ödemeden hemen önce)
+  istenir.
+- `/invite/[slug]` — yayınlanan davetiye: `ThemeRenderer` (admin builder'ın
+  ürettiği `publishedSchema`) + her temada ortak çalışan fonksiyonel
+  bölümler (geri sayım, takvime ekle, harita, program/menü, IBAN kopyala,
+  RSVP formu, müzik player)
+- `/dashboard` — davetiyelerim, RSVP tablosu + CSV export, link kopyalama +
+  QR kod, `/dashboard/[id]/edit` ile davetiyeyi güncelleme
 - `/admin/themes` — tema listesi
 - `/admin/themes/[id]/edit` — serbest sürükle-bırak tema builder'ı (bölümler,
   elementler, canvas, sağ panel özellik editörü, undo/redo, otomatik kaydetme,
   yayınlama)
 
-> **Not:** Admin builder, `Theme.schema`'yı section/element tabanlı, serbest
-> konumlandırmalı yeni bir JSON formatında üretir (`src/lib/builder-schema.ts`).
-> Müşteri tarafı (`/onboarding` önizlemesi, `/invite/[slug]`) henüz eski
-> blok-tabanlı `ThemeSchema` formatını (`src/types/theme.ts`) kullanıyor —
-> builder ile oluşturup yayınladığınız yeni temalar müşteri tarafında henüz
-> doğru render edilmez. Bu iki tarafın birleştirilmesi ayrı bir aşamada
-> yapılacak; o zamana kadar müşteri akışını test etmek için seed'deki
-> "Zarif Bahçe" temasını kullanın.
+`ThemeRenderer` (`src/components/ThemeRenderer.tsx`) hem admin builder'ın
+önizlemesinde hem de müşteri tarafında (`editable=false` modda, `customStyles`
+override'ları ile) aynen kullanılır — tek bir saf render fonksiyonu.
+
+### Ödeme öncesi taslak veri akışı
+
+Onboarding'de toplanan tüm form verisi (isimler, tarih, timeline, menü, foto
+`storageKey`'leri, müzik, hediye/IBAN, renk-font özelleştirmeleri) ödeme
+başlatılırken `CheckoutDraft.payload` (Json) olarak DB'ye yazılır; Stripe
+metadata'sına sadece bu kaydın kısa `draftId`'si gider (Stripe metadata boyut
+sınırı nedeniyle tüm veriyi doğrudan taşımak mümkün değil). `checkout.session.completed`
+webhook'u bu taslağı okuyup gerçek `Invitation` + `TimelineItem` + `MenuItem`
++ `Photo` kayıtlarını tek bir transaction'da oluşturur, benzersiz bir slug
+atar (`gelin-damat`, çakışırsa `-2`, `-3` ...) ve taslağı tüketilmiş olarak
+işaretler. `/onboarding/success` sayfası bu işlemin tamamlanmasını kısa
+aralıklarla kontrol edip müşteriyi `/invite/[slug]`'a yönlendirir.
 
 ## Yerel geliştirme
 

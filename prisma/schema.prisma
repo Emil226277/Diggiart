@@ -23,9 +23,10 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
-  accounts    Account[]
-  sessions    Session[]
-  invitations Invitation[]
+  accounts       Account[]
+  sessions       Session[]
+  invitations    Invitation[]
+  checkoutDrafts CheckoutDraft[]
 
   @@map("users")
 }
@@ -122,8 +123,13 @@ model Invitation {
   venueAddress   String?
   storyText      String?            @db.Text
   language       InvitationLanguage @default(tr)
-  // Admin'in izin verdiği renk/font vb. seçeneklerin seçilmiş değerleri.
+  // Müşterinin özelleştirdiği elementler — { [elementId]: { color?, fontFamily? } }
   customStyles   Json?
+
+  musicUrl          String?
+  giftEnabled       Boolean @default(false)
+  giftIban          String?
+  giftAccountHolder String?
 
   status         InvitationStatus   @default(draft)
   stripePaymentId String?
@@ -199,4 +205,23 @@ model Rsvp {
 
   @@index([invitationId])
   @@map("rsvps")
+}
+
+// ============ ÖDEME ÖNCESİ TASLAK VERİ ============
+
+// Onboarding'de toplanan tüm form verisi, ödeme öncesi Invitation
+// oluşturmadan burada geçici olarak tutulur. Stripe metadata'sına sadece
+// bu kaydın id'si (draftId) yazılır — checkout.session.completed
+// webhook'unda payload okunup gerçek Invitation kayıtları üretilir.
+model CheckoutDraft {
+  id                  String    @id @default(cuid())
+  userId              String
+  payload             Json
+  consumedInvitationId String?
+  createdAt           DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("checkout_drafts")
 }
