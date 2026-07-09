@@ -19,7 +19,7 @@ export function LeftPanel() {
             tab === "sections" ? "border-b-2 border-brand-500 text-ink" : "text-ink/40"
           }`}
         >
-          Bölümler
+          Bölmələr
         </button>
         <button
           type="button"
@@ -28,7 +28,7 @@ export function LeftPanel() {
             tab === "elements" ? "border-b-2 border-brand-500 text-ink" : "text-ink/40"
           }`}
         >
-          Elemanlar
+          Elementlər
         </button>
       </div>
       <div className="flex-1 overflow-y-auto p-3">

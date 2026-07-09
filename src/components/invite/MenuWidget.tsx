@@ -11,7 +11,7 @@ export function MenuWidget({ items }: { items: MenuItem[] }) {
 
   return (
     <section className="bg-cream px-6 py-16 text-center">
-      <h2 className="mb-10 font-serif text-2xl text-ink">Menü</h2>
+      <h2 className="mb-10 font-serif text-2xl text-ink">Menyu</h2>
       <div className="mx-auto grid max-w-xl grid-cols-1 gap-8 sm:grid-cols-2">
         {categories.map((category) => (
           <div key={category}>

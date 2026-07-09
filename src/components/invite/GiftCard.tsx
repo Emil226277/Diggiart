@@ -14,9 +14,9 @@ export function GiftCard({ iban, accountHolder }: { iban: string; accountHolder?
 
   return (
     <section className="px-6 py-16 text-center">
-      <h2 className="mb-2 font-serif text-2xl text-ink">Hediye</h2>
+      <h2 className="mb-2 font-serif text-2xl text-ink">Hədiyyə</h2>
       <p className="mx-auto mb-6 max-w-md text-sm text-ink/60">
-        Manevi yakınlığınız bizim için yeterli, ancak hediye göndermek isterseniz:
+        Mənəvi yaxınlığınız bizim üçün kifayətdir, ancaq hədiyyə göndərmək istəsəniz:
       </p>
       <div className="mx-auto max-w-sm rounded-2xl border border-ink/10 bg-white p-6 shadow-sm">
         {accountHolder && <p className="mb-1 text-sm text-ink/50">{accountHolder}</p>}
@@ -27,7 +27,7 @@ export function GiftCard({ iban, accountHolder }: { iban: string; accountHolder?
           className="mx-auto flex items-center gap-2 rounded-full bg-brand-500 px-5 py-2 text-sm font-medium text-white hover:bg-brand-600"
         >
           {copied ? <Check size={16} /> : <Copy size={16} />}
-          {copied ? "Kopyalandı!" : "IBAN'ı Kopyala"}
+          {copied ? "Kopyalandı!" : "IBAN-ı Kopyala"}
         </button>
       </div>
     </section>

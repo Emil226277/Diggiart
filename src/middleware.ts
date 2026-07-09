@@ -21,8 +21,8 @@ export default withAuth(
 );
 
 export const config = {
-  // /onboarding kasıtlı olarak korunmuyor: misafirler 4. adıma (ödeme) kadar
-  // giriş yapmadan ilerleyebilir, hesap oluşturma/giriş sadece ödemeden önce
-  // adım 4'te istenir.
+  // /onboarding qəsdən qorunmur: qonaqlar 4-cü addıma (ödəniş) qədər
+  // daxil olmadan irəliləyə bilər, hesab yaratma/daxil olma yalnız ödənişdən
+  // əvvəl 4-cü addımda tələb olunur.
   matcher: ["/dashboard/:path*", "/admin/:path*"],
 };

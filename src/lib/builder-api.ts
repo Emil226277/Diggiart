@@ -10,7 +10,7 @@ export async function saveThemeSchema(
     body: JSON.stringify(data),
   });
   if (!res.ok) {
-    throw new Error("Kaydetme başarısız oldu");
+    throw new Error("Yadda saxlama uğursuz oldu");
   }
   return res.json();
 }
@@ -20,7 +20,7 @@ export async function publishTheme(themeId: string) {
     method: "POST",
   });
   if (!res.ok) {
-    throw new Error("Yayınlama başarısız oldu");
+    throw new Error("Dərc etmə uğursuz oldu");
   }
   return res.json();
 }

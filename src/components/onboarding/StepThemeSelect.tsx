@@ -13,7 +13,7 @@ export function StepThemeSelect({ themes }: { themes: OnboardingTheme[] }) {
       <h2 className="mb-6 text-center font-serif text-2xl text-ink">Temanı Seç</h2>
 
       {themes.length === 0 ? (
-        <p className="text-center text-ink/60">Henüz yayınlanmış tema bulunmuyor.</p>
+        <p className="text-center text-ink/60">Hələ dərc olunmuş tema yoxdur.</p>
       ) : (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
           {themes.map((theme) => {
@@ -50,7 +50,7 @@ export function StepThemeSelect({ themes }: { themes: OnboardingTheme[] }) {
           onClick={() => setStep(2)}
           className="rounded-full bg-brand-500 px-8 py-3 font-medium text-white transition hover:bg-brand-600 disabled:opacity-50"
         >
-          Devam Et
+          Davam Et
         </button>
       </div>
     </div>

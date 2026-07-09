@@ -17,7 +17,7 @@ export function IconFields({
         <IconPicker value={style.iconName ?? "Heart"} onChange={(iconName) => onChange({ iconName })} />
       </div>
       <div>
-        <label className="mb-1 block text-xs text-ink/50">Renk</label>
+        <label className="mb-1 block text-xs text-ink/50">Rəng</label>
         <input
           type="color"
           className="h-9 w-full rounded-md border border-ink/15"

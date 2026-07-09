@@ -17,13 +17,13 @@ const presignSchema = z.object({
 export async function POST(request: Request) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 401 });
+    return NextResponse.json({ error: "İcazəsiz giriş" }, { status: 401 });
   }
 
   const body = await request.json();
   const parsed = presignSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Geçersiz istek" }, { status: 400 });
+    return NextResponse.json({ error: "Yanlış sorğu" }, { status: 400 });
   }
 
   const { fileName, contentType, invitationId } = parsed.data;

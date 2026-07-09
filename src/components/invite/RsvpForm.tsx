@@ -37,8 +37,8 @@ export function RsvpForm({ slug }: { slug: string }) {
   if (status === "done") {
     return (
       <section className="px-6 py-16 text-center">
-        <p className="font-serif text-2xl text-ink">Teşekkürler!</p>
-        <p className="mt-2 text-ink/60">Katılım bilginiz alındı.</p>
+        <p className="font-serif text-2xl text-ink">Təşəkkürlər!</p>
+        <p className="mt-2 text-ink/60">İştirak məlumatınız qeydə alındı.</p>
       </section>
     );
   }
@@ -46,8 +46,8 @@ export function RsvpForm({ slug }: { slug: string }) {
   return (
     <section className="px-6 py-16">
       <div className="mx-auto max-w-md">
-        <h2 className="mb-2 text-center font-serif text-2xl text-ink">Katılım Bildirimi</h2>
-        <p className="mb-8 text-center text-sm text-ink/60">Lütfen katılımınızı bize bildirin.</p>
+        <h2 className="mb-2 text-center font-serif text-2xl text-ink">İştirak Bildirişi</h2>
+        <p className="mb-8 text-center text-sm text-ink/60">Zəhmət olmasa iştirakınızı bizə bildirin.</p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <input
             type="text"
@@ -59,7 +59,7 @@ export function RsvpForm({ slug }: { slug: string }) {
           />
           <input
             type="tel"
-            placeholder="Telefon (opsiyonel)"
+            placeholder="Telefon (istəyə bağlı)"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             className="w-full rounded-lg border border-ink/15 px-4 py-2.5 outline-none focus:border-brand-500"
@@ -72,7 +72,7 @@ export function RsvpForm({ slug }: { slug: string }) {
                 checked={attending === "yes"}
                 onChange={() => setAttending("yes")}
               />
-              Katılacağım
+              İştirak edəcəyəm
             </label>
             <label className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-ink/15 px-4 py-2.5">
               <input
@@ -81,12 +81,12 @@ export function RsvpForm({ slug }: { slug: string }) {
                 checked={attending === "no"}
                 onChange={() => setAttending("no")}
               />
-              Katılamayacağım
+              İştirak edə bilməyəcəyəm
             </label>
           </div>
           {attending === "yes" && (
             <div>
-              <label className="mb-1 block text-sm text-ink/50">Kişi sayısı</label>
+              <label className="mb-1 block text-sm text-ink/50">Qonaq sayı</label>
               <input
                 type="number"
                 min={1}
@@ -98,21 +98,21 @@ export function RsvpForm({ slug }: { slug: string }) {
             </div>
           )}
           <textarea
-            placeholder="Not (opsiyonel)"
+            placeholder="Qeyd (istəyə bağlı)"
             value={note}
             onChange={(e) => setNote(e.target.value)}
             rows={3}
             className="w-full rounded-lg border border-ink/15 px-4 py-2.5 outline-none focus:border-brand-500"
           />
           {status === "error" && (
-            <p className="text-sm text-brand-600">Bir hata oluştu, tekrar deneyin.</p>
+            <p className="text-sm text-brand-600">Xəta baş verdi, yenidən cəhd edin.</p>
           )}
           <button
             type="submit"
             disabled={status === "loading"}
             className="w-full rounded-full bg-brand-500 px-6 py-3 font-medium text-white transition hover:bg-brand-600 disabled:opacity-60"
           >
-            {status === "loading" ? "Gönderiliyor..." : "Gönder"}
+            {status === "loading" ? "Göndərilir..." : "Göndər"}
           </button>
         </form>
       </div>

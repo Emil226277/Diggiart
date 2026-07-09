@@ -1,4 +1,4 @@
-// Diggiart — dijital düğün davetiyesi platformu
+// Diggiart — rəqəmsal toy dəvətnaməsi platforması
 // Prisma schema
 
 generator client {
@@ -72,7 +72,7 @@ model VerificationToken {
   @@map("verification_tokens")
 }
 
-// ============ TEMALAR ============
+// ============ MÖVZULAR ============
 
 enum ThemeStatus {
   draft
@@ -86,9 +86,9 @@ model Theme {
   slug             String      @unique
   status           ThemeStatus @default(draft)
   thumbnailUrl     String?
-  // Editable draft schema — admin builder bunun üzerinde çalışır.
+  // Redaktə oluna bilən qaralama sxem — admin builder bunun üzərində işləyir.
   schema           Json
-  // Yayınlanan, müşteri tarafında render edilen değişmez sürüm.
+  // Dərc olunmuş, müştəri tərəfində render edilən dəyişməz versiya.
   publishedSchema  Json?
   createdAt        DateTime    @default(now())
   updatedAt        DateTime    @updatedAt
@@ -98,7 +98,7 @@ model Theme {
   @@map("themes")
 }
 
-// ============ DAVETİYE ============
+// ============ DƏVƏTNAMƏ ============
 
 enum InvitationStatus {
   draft
@@ -106,7 +106,7 @@ enum InvitationStatus {
 }
 
 enum InvitationLanguage {
-  tr
+  az
   en
 }
 
@@ -122,8 +122,8 @@ model Invitation {
   venueName      String?
   venueAddress   String?
   storyText      String?            @db.Text
-  language       InvitationLanguage @default(tr)
-  // Müşterinin özelleştirdiği elementler — { [elementId]: { color?, fontFamily? } }
+  language       InvitationLanguage @default(az)
+  // Müştərinin fərdiləşdirdiyi elementlər — { [elementId]: { color?, fontFamily? } }
   customStyles   Json?
 
   musicUrl          String?
@@ -207,12 +207,12 @@ model Rsvp {
   @@map("rsvps")
 }
 
-// ============ ÖDEME ÖNCESİ TASLAK VERİ ============
+// ============ ÖDƏNİŞDƏN ƏVVƏLKİ TASLAQ MƏLUMAT ============
 
-// Onboarding'de toplanan tüm form verisi, ödeme öncesi Invitation
-// oluşturmadan burada geçici olarak tutulur. Stripe metadata'sına sadece
-// bu kaydın id'si (draftId) yazılır — checkout.session.completed
-// webhook'unda payload okunup gerçek Invitation kayıtları üretilir.
+// Onboarding zamanı toplanan bütün forma məlumatı, ödənişdən əvvəl Invitation
+// yaradılmadan burada müvəqqəti saxlanılır. Stripe metadata-sına yalnız
+// bu qeydin id-si (draftId) yazılır — checkout.session.completed
+// webhook-unda payload oxunub əsl Invitation qeydləri yaradılır.
 model CheckoutDraft {
   id                  String    @id @default(cuid())
   userId              String

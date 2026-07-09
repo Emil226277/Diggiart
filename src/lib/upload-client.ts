@@ -18,7 +18,7 @@ export async function uploadFileToR2(file: File, invitationId: string): Promise<
   });
 
   if (!presignRes.ok) {
-    throw new Error("Presigned URL alınamadı");
+    throw new Error("Presigned URL alına bilmədi");
   }
 
   const { uploadUrl, storageKey, publicUrl } = await presignRes.json();
@@ -30,15 +30,15 @@ export async function uploadFileToR2(file: File, invitationId: string): Promise<
   });
 
   if (!uploadRes.ok) {
-    throw new Error("Dosya R2'ye yüklenemedi");
+    throw new Error("Fayl R2-yə yüklənə bilmədi");
   }
 
   return { storageKey, publicUrl };
 }
 
 /**
- * Onboarding sırasında (henüz Invitation kaydı yokken, misafir olarak da)
- * presigned URL alır ve dosyayı doğrudan R2'ye yükler.
+ * Onboarding zamanı (hələ Invitation qeydi yoxkən, qonaq kimi də)
+ * presigned URL alır və faylı birbaşa R2-yə yükləyir.
  */
 export async function uploadOnboardingAssetToR2(file: File, draftToken: string): Promise<UploadResult> {
   const presignRes = await fetch("/api/onboarding/upload-presign", {
@@ -52,7 +52,7 @@ export async function uploadOnboardingAssetToR2(file: File, draftToken: string):
   });
 
   if (!presignRes.ok) {
-    throw new Error("Presigned URL alınamadı");
+    throw new Error("Presigned URL alına bilmədi");
   }
 
   const { uploadUrl, storageKey, publicUrl } = await presignRes.json();
@@ -64,14 +64,14 @@ export async function uploadOnboardingAssetToR2(file: File, draftToken: string):
   });
 
   if (!uploadRes.ok) {
-    throw new Error("Dosya R2'ye yüklenemedi");
+    throw new Error("Fayl R2-yə yüklənə bilmədi");
   }
 
   return { storageKey, publicUrl };
 }
 
 /**
- * Admin tema builder'ı için presigned URL alır ve dosyayı doğrudan R2'ye yükler.
+ * Admin tema builder-i üçün presigned URL alır və faylı birbaşa R2-yə yükləyir.
  */
 export async function uploadThemeAssetToR2(file: File, themeId: string): Promise<UploadResult> {
   const presignRes = await fetch("/api/admin/upload", {
@@ -85,7 +85,7 @@ export async function uploadThemeAssetToR2(file: File, themeId: string): Promise
   });
 
   if (!presignRes.ok) {
-    throw new Error("Presigned URL alınamadı");
+    throw new Error("Presigned URL alına bilmədi");
   }
 
   const { uploadUrl, storageKey, publicUrl } = await presignRes.json();
@@ -97,7 +97,7 @@ export async function uploadThemeAssetToR2(file: File, themeId: string): Promise
   });
 
   if (!uploadRes.ok) {
-    throw new Error("Dosya R2'ye yüklenemedi");
+    throw new Error("Fayl R2-yə yüklənə bilmədi");
   }
 
   return { storageKey, publicUrl };

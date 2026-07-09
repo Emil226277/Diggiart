@@ -79,7 +79,7 @@ aralıklarla kontrol edip müşteriyi `/invite/[slug]`'a yönlendirir.
    Seed sonrası oluşan hesaplar:
    - Admin: `admin@diggiart.local` / `admin12345`
    - Demo müşteri: `demo@diggiart.local` / `demo12345`
-   - Demo davetiye: `/invite/elif-ve-kaan`
+   - Demo davetiye: `/invite/sebine-ve-orxan`
 
 5. Dev server'ı başlatın:
 

@@ -2,9 +2,9 @@ import Link from "next/link";
 
 const navItems = [
   { href: "#themes", label: "Temalar" },
-  { href: "#how-it-works", label: "Nasıl çalışır" },
-  { href: "#pricing", label: "Fiyat" },
-  { href: "#faq", label: "SSS" },
+  { href: "#how-it-works", label: "Necə işləyir" },
+  { href: "#pricing", label: "Qiymət" },
+  { href: "#faq", label: "FAQ" },
 ];
 
 export function Header() {
@@ -31,21 +31,21 @@ export function Header() {
           <button
             type="button"
             className="hidden text-sm font-medium text-ink/70 hover:text-ink sm:block"
-            aria-label="Dil seç"
+            aria-label="Dil seçin"
           >
-            TR / EN
+            AZ
           </button>
           <Link
             href="/login"
             className="text-sm font-medium text-ink/70 hover:text-ink"
           >
-            Giriş
+            Daxil ol
           </Link>
           <Link
             href="/register"
             className="rounded-full bg-brand-500 px-5 py-2 text-sm font-medium text-white transition hover:bg-brand-600"
           >
-            Davetiyeni Oluştur
+            Dəvətnaməni Yarat
           </Link>
         </div>
       </div>

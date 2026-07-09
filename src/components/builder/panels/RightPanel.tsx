@@ -14,7 +14,7 @@ export function RightPanel() {
   if (!section) {
     return (
       <div className="w-80 flex-shrink-0 border-l border-ink/10 bg-white p-4 text-sm text-ink/40">
-        Bir bölüm seçin.
+        Bir bölmə seçin.
       </div>
     );
   }

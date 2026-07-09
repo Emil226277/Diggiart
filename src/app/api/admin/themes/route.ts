@@ -22,7 +22,7 @@ function slugify(name: string) {
 
 export async function GET() {
   const session = await requireAdminSession();
-  if (!session) return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
+  if (!session) return NextResponse.json({ error: "İcazəsiz giriş" }, { status: 403 });
 
   const themes = await prisma.theme.findMany({ orderBy: { createdAt: "desc" } });
   return NextResponse.json(themes);
@@ -30,12 +30,12 @@ export async function GET() {
 
 export async function POST(request: Request) {
   const session = await requireAdminSession();
-  if (!session) return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
+  if (!session) return NextResponse.json({ error: "İcazəsiz giriş" }, { status: 403 });
 
   const body = await request.json();
   const parsed = createSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Geçersiz istek" }, { status: 400 });
+    return NextResponse.json({ error: "Yanlış sorğu" }, { status: 400 });
   }
 
   const starterSchema: BuilderThemeSchema = {

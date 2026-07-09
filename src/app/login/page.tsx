@@ -26,7 +26,7 @@ export default function LoginPage() {
     setLoading(false);
 
     if (result?.error) {
-      setError("E-posta veya parola hatalı");
+      setError("E-poçt və ya şifrə yanlışdır");
       return;
     }
 
@@ -36,10 +36,10 @@ export default function LoginPage() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-12">
-      <h1 className="mb-8 text-center font-serif text-3xl text-ink">Giriş Yap</h1>
+      <h1 className="mb-8 text-center font-serif text-3xl text-ink">Daxil ol</h1>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="mb-1 block text-sm text-ink/70">E-posta</label>
+          <label className="mb-1 block text-sm text-ink/70">E-poçt</label>
           <input
             type="email"
             required
@@ -49,7 +49,7 @@ export default function LoginPage() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm text-ink/70">Parola</label>
+          <label className="mb-1 block text-sm text-ink/70">Şifrə</label>
           <input
             type="password"
             required
@@ -64,13 +64,13 @@ export default function LoginPage() {
           disabled={loading}
           className="w-full rounded-full bg-brand-500 px-6 py-3 font-medium text-white transition hover:bg-brand-600 disabled:opacity-60"
         >
-          {loading ? "Giriş yapılıyor..." : "Giriş Yap"}
+          {loading ? "Daxil olunur..." : "Daxil ol"}
         </button>
       </form>
       <p className="mt-6 text-center text-sm text-ink/60">
-        Hesabın yok mu?{" "}
+        Hesabın yoxdur?{" "}
         <Link href="/register" className="text-brand-600 underline">
-          Kayıt ol
+          Qeydiyyatdan keç
         </Link>
       </p>
     </main>

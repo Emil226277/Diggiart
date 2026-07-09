@@ -17,28 +17,28 @@ export function Hero() {
 
       <div className="relative mx-auto flex max-w-4xl flex-col items-center px-6 py-28 text-center sm:py-36">
         <span className="mb-6 inline-flex items-center rounded-full border border-brand-300/40 bg-brand-500/20 px-4 py-1 text-sm font-medium text-brand-100">
-          Tek fiyat · Tek ödeme · Sınırsız paylaşım
+          Tək qiymət · Tək ödəniş · Limitsiz paylaşım
         </span>
         <h1 className="font-serif text-4xl leading-tight sm:text-6xl">
-          Düğününüzün hikayesini
-          <br className="hidden sm:block" /> zarif bir davetiyeyle anlatın
+          Toyunuzun hekayəsini
+          <br className="hidden sm:block" /> zərif bir dəvətnamə ilə anladın
         </h1>
         <p className="mt-6 max-w-xl text-lg text-cream/80">
-          Dakikalar içinde kişiselleştirilmiş dijital davetiyenizi oluşturun,
-          davetlilerinizle paylaşın ve RSVP&apos;leri tek yerden takip edin.
+          Dəqiqələr içində fərdiləşdirilmiş rəqəmsal dəvətnamənizi yaradın,
+          qonaqlarınızla paylaşın və RSVP-ləri tək yerdən izləyin.
         </p>
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
           <Link
             href="/onboarding"
             className="rounded-full bg-brand-500 px-8 py-3.5 text-base font-medium text-white shadow-lg shadow-brand-900/30 transition hover:bg-brand-600"
           >
-            Hemen Başla
+            İndi Başla
           </Link>
           <a
             href="#themes"
             className="rounded-full border border-cream/30 px-8 py-3.5 text-base font-medium text-cream transition hover:bg-cream/10"
           >
-            Temaları Gör
+            Temalara Bax
           </a>
         </div>
       </div>

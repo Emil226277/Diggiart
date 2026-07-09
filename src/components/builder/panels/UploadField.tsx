@@ -27,7 +27,7 @@ export function UploadField({
       const { publicUrl } = await uploadThemeAssetToR2(file, themeId);
       onChange(publicUrl);
     } catch {
-      setError("Yükleme başarısız oldu");
+      setError("Yükləmə uğursuz oldu");
     } finally {
       setUploading(false);
     }
@@ -58,7 +58,7 @@ export function UploadField({
           className="flex flex-1 items-center justify-center gap-1.5 rounded-md border border-ink/15 py-2 text-xs hover:bg-ink/5 disabled:opacity-50"
         >
           <Upload size={13} />
-          {uploading ? "Yükleniyor..." : value ? "Değiştir" : "Yükle"}
+          {uploading ? "Yüklənir..." : value ? "Dəyişdir" : "Yüklə"}
         </button>
       </div>
       {error && <p className="mt-1 text-xs text-brand-600">{error}</p>}
@@ -67,7 +67,7 @@ export function UploadField({
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="veya URL yapıştır"
+        placeholder="və ya URL yapışdır"
         className="mt-2 w-full rounded-md border border-ink/15 px-2 py-1.5 text-xs outline-none focus:border-brand-500"
       />
     </div>

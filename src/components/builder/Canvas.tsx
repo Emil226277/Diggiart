@@ -35,7 +35,7 @@ export function Canvas() {
   if (!section) {
     return (
       <div className="flex flex-1 items-center justify-center bg-ink/5 text-sm text-ink/40">
-        Düzenlemek için sol panelden bir bölüm seçin veya yeni bölüm ekleyin.
+        Redaktə etmək üçün sol paneldən bir bölmə seçin və ya yeni bölmə əlavə edin.
       </div>
     );
   }
@@ -114,7 +114,7 @@ export function Canvas() {
 
         {section.elements.length === 0 && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-ink/30">
-            Elemanlar sekmesinden sürükleyip bırakın
+            Elementlər sekməsindən sürükləyib buraxın
           </div>
         )}
       </div>

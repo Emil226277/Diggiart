@@ -32,7 +32,7 @@ export default async function InvitationDashboardPage({ params }: { params: { id
   return (
     <main className="mx-auto min-h-screen max-w-4xl px-6 py-12">
       <Link href="/dashboard" className="text-sm text-ink/50 hover:text-ink">
-        ← Davetiyelerim
+        ← Dəvətnamələrim
       </Link>
 
       <div className="mt-4 mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
@@ -41,7 +41,7 @@ export default async function InvitationDashboardPage({ params }: { params: { id
             {invitation.brideName} &amp; {invitation.groomName}
           </h1>
           <p className="mt-1 text-sm text-ink/50">
-            {invitation.rsvps.length} yanıt · {totalGuests} katılımcı
+            {invitation.rsvps.length} cavab · {totalGuests} iştirakçı
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
             <CopyLinkButton url={inviteUrl} />
@@ -49,7 +49,7 @@ export default async function InvitationDashboardPage({ params }: { params: { id
               href={`/dashboard/${invitation.id}/edit`}
               className="rounded-full border border-ink/15 px-5 py-2.5 text-sm font-medium hover:bg-ink/5"
             >
-              Düzenle
+              Redaktə Et
             </Link>
           </div>
         </div>

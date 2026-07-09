@@ -25,11 +25,11 @@ export function MediaFields({
     <div className="space-y-3">
       {boundTo ? (
         <p className="rounded-md bg-ink/5 p-2 text-xs text-ink/50">
-          Bu eleman müşteri verisine bağlı, yüklenen dosya kullanılmaz.
+          Bu element müştəri məlumatına bağlıdır, yüklənən fayl istifadə olunmur.
         </p>
       ) : (
         <div>
-          <label className="mb-1 block text-xs text-ink/50">{kind === "image" ? "Görsel" : "Video"}</label>
+          <label className="mb-1 block text-xs text-ink/50">{kind === "image" ? "Şəkil" : "Video"}</label>
           <UploadField kind={kind} value={src} onChange={onSrcChange} />
         </div>
       )}
@@ -42,7 +42,7 @@ export function MediaFields({
             value={style.objectFit ?? "cover"}
             onChange={(e) => onStyleChange({ objectFit: e.target.value as ElementStyle["objectFit"] })}
           >
-            <option value="cover">Kırp (cover)</option>
+            <option value="cover">Kəs (cover)</option>
             <option value="contain">Sığdır (contain)</option>
             <option value="fill">Doldur (fill)</option>
           </select>
@@ -50,7 +50,7 @@ export function MediaFields({
       )}
 
       <div>
-        <label className="mb-1 block text-xs text-ink/50">Köşe Yuvarlaklığı ({style.borderRadius ?? 0}px)</label>
+        <label className="mb-1 block text-xs text-ink/50">Küncün Yumruluğu ({style.borderRadius ?? 0}px)</label>
         <input
           type="range"
           min={0}
@@ -63,7 +63,7 @@ export function MediaFields({
 
       <div>
         <label className="mb-1 block text-xs text-ink/50">
-          Opaklık ({Math.round((style.opacity ?? 1) * 100)}%)
+          Şəffaflıq ({Math.round((style.opacity ?? 1) * 100)}%)
         </label>
         <input
           type="range"

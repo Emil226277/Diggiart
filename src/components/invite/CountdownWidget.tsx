@@ -25,13 +25,13 @@ export function CountdownWidget({ weddingDate }: { weddingDate: string | Date })
   const units: Array<[string, number]> = [
     ["Gün", timeLeft.days],
     ["Saat", timeLeft.hours],
-    ["Dakika", timeLeft.minutes],
-    ["Saniye", timeLeft.seconds],
+    ["Dəqiqə", timeLeft.minutes],
+    ["Saniyə", timeLeft.seconds],
   ];
 
   return (
     <section className="bg-cream px-6 py-16 text-center text-ink">
-      <h2 className="mb-8 font-serif text-2xl">Büyük Güne Kalan Süre</h2>
+      <h2 className="mb-8 font-serif text-2xl">Böyük Günə Qalan Vaxt</h2>
       <div className="mx-auto flex max-w-md justify-center gap-4 sm:gap-8">
         {units.map(([label, value]) => (
           <div key={label} className="flex flex-col items-center">

@@ -40,7 +40,7 @@ function PaletteItem({ type }: { type: ElementType }) {
 export function ElementsPalette() {
   return (
     <div>
-      <p className="mb-3 text-xs text-ink/40">Sürükleyip canvas&apos;a bırakın.</p>
+      <p className="mb-3 text-xs text-ink/40">Sürükləyib canvas&apos;a buraxın.</p>
       <div className="grid grid-cols-2 gap-2">
         {ELEMENT_TYPES.map((type) => (
           <PaletteItem key={type} type={type} />

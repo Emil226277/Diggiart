@@ -14,7 +14,7 @@ export function SpacerElementContent({ editable }: { editable: boolean }) {
         color: "rgba(43,35,32,0.4)",
       }}
     >
-      Boşluk
+      Boşluq
     </div>
   );
 }

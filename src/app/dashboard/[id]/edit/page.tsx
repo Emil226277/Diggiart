@@ -32,7 +32,7 @@ export default async function EditInvitationPage({ params }: { params: { id: str
       <Link href={`/dashboard/${invitation.id}`} className="text-sm text-ink/50 hover:text-ink">
         ← Geri
       </Link>
-      <h1 className="mb-8 mt-4 font-serif text-3xl text-ink">Davetiyeni Düzenle</h1>
+      <h1 className="mb-8 mt-4 font-serif text-3xl text-ink">Dəvətnaməni Redaktə Et</h1>
 
       <EditInvitationForm
         invitation={{

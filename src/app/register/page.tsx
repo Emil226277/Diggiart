@@ -26,7 +26,7 @@ export default function RegisterPage() {
 
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
-      setError(data.error ?? "Kayıt sırasında bir hata oluştu");
+      setError(data.error ?? "Qeydiyyat zamanı xəta baş verdi");
       setLoading(false);
       return;
     }
@@ -45,7 +45,7 @@ export default function RegisterPage() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-12">
-      <h1 className="mb-8 text-center font-serif text-3xl text-ink">Hesap Oluştur</h1>
+      <h1 className="mb-8 text-center font-serif text-3xl text-ink">Hesab Yarat</h1>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="mb-1 block text-sm text-ink/70">Ad Soyad</label>
@@ -57,7 +57,7 @@ export default function RegisterPage() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm text-ink/70">E-posta</label>
+          <label className="mb-1 block text-sm text-ink/70">E-poçt</label>
           <input
             type="email"
             required
@@ -67,7 +67,7 @@ export default function RegisterPage() {
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm text-ink/70">Parola</label>
+          <label className="mb-1 block text-sm text-ink/70">Şifrə</label>
           <input
             type="password"
             required
@@ -83,13 +83,13 @@ export default function RegisterPage() {
           disabled={loading}
           className="w-full rounded-full bg-brand-500 px-6 py-3 font-medium text-white transition hover:bg-brand-600 disabled:opacity-60"
         >
-          {loading ? "Kaydediliyor..." : "Kayıt Ol"}
+          {loading ? "Qeydiyyat aparılır..." : "Qeydiyyatdan keç"}
         </button>
       </form>
       <p className="mt-6 text-center text-sm text-ink/60">
-        Zaten hesabın var mı?{" "}
+        Artıq hesabın var?{" "}
         <Link href="/login" className="text-brand-600 underline">
-          Giriş yap
+          Daxil ol
         </Link>
       </p>
     </main>

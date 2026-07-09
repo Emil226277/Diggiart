@@ -43,7 +43,7 @@ export function Toolbar({ themeStatus }: { themeStatus: string }) {
       markSaved();
     } catch {
       markSaving(false);
-      setError("Kaydedilemedi");
+      setError("Yadda saxlanılmadı");
     }
   }
 
@@ -56,7 +56,7 @@ export function Toolbar({ themeStatus }: { themeStatus: string }) {
       await publishTheme(themeId);
       setStatus("published");
     } catch {
-      setError("Yayınlama başarısız oldu");
+      setError("Dərc etmə uğursuz oldu");
     } finally {
       markPublishing(false);
     }
@@ -84,13 +84,13 @@ export function Toolbar({ themeStatus }: { themeStatus: string }) {
           status === "published" ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700"
         }`}
       >
-        {status === "published" ? "Yayında" : "Taslak"}
+        {status === "published" ? "Dərc olunub" : "Qaralama"}
       </span>
 
       <div className="flex items-center gap-1 border-l border-ink/10 pl-4">
         <button
           type="button"
-          title="Geri al (Ctrl+Z)"
+          title="Geri qaytar (Ctrl+Z)"
           onClick={undo}
           disabled={past.length === 0}
           className="rounded-md p-2 hover:bg-ink/5 disabled:opacity-30"
@@ -99,7 +99,7 @@ export function Toolbar({ themeStatus }: { themeStatus: string }) {
         </button>
         <button
           type="button"
-          title="Yinele (Ctrl+Shift+Z)"
+          title="Təkrar et (Ctrl+Shift+Z)"
           onClick={redo}
           disabled={future.length === 0}
           className="rounded-md p-2 hover:bg-ink/5 disabled:opacity-30"
@@ -134,13 +134,13 @@ export function Toolbar({ themeStatus }: { themeStatus: string }) {
         onClick={handlePreview}
         className="flex items-center gap-1.5 rounded-full border border-ink/15 px-4 py-2 text-sm hover:bg-ink/5"
       >
-        <Eye size={16} /> Örnek Veriyle Önizle
+        <Eye size={16} /> Nümunə Məlumatla Önbax
       </button>
 
       <div className="ml-auto flex items-center gap-3">
         {error && <span className="text-xs text-brand-600">{error}</span>}
         <span className="text-xs text-ink/40">
-          {saving ? "Kaydediliyor..." : dirty ? "Kaydedilmedi" : "Kaydedildi"}
+          {saving ? "Yadda saxlanılır..." : dirty ? "Yadda saxlanılmadı" : "Yadda saxlanıldı"}
         </span>
         <button
           type="button"
@@ -148,7 +148,7 @@ export function Toolbar({ themeStatus }: { themeStatus: string }) {
           disabled={saving}
           className="rounded-full border border-ink/15 px-5 py-2 text-sm font-medium hover:bg-ink/5 disabled:opacity-50"
         >
-          Kaydet
+          Yadda Saxla
         </button>
         <button
           type="button"
@@ -156,7 +156,7 @@ export function Toolbar({ themeStatus }: { themeStatus: string }) {
           disabled={publishing}
           className="rounded-full bg-brand-500 px-5 py-2 text-sm font-medium text-white hover:bg-brand-600 disabled:opacity-60"
         >
-          {publishing ? "Yayınlanıyor..." : "Yayınla"}
+          {publishing ? "Dərc olunur..." : "Dərc Et"}
         </button>
       </div>
     </div>

@@ -22,7 +22,7 @@ export default function ThemePreviewPage() {
         setDevice(parsed.device === "mobile" ? "mobile" : "desktop");
         return;
       } catch {
-        // sessionStorage bozuksa API'den taze veriyi çek.
+        // sessionStorage pozulubsa API'dən təzə məlumatı çək.
       }
     }
 
@@ -34,7 +34,7 @@ export default function ThemePreviewPage() {
 
   if (!schema) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-ink/50">Yükleniyor...</div>
+      <div className="flex min-h-screen items-center justify-center text-ink/50">Yüklənir...</div>
     );
   }
 

@@ -1,19 +1,19 @@
 const faqs = [
   {
-    q: "Ödeme sonrası davetiyem ne zaman yayınlanır?",
-    a: "Stripe ödemesi onaylandığı anda davetiyeniz otomatik olarak yayınlanır ve linkiniz aktif olur.",
+    q: "Ödənişdən sonra dəvətnaməm nə vaxt dərc olunur?",
+    a: "Stripe ödənişi təsdiqləndiyi an dəvətnaməniz avtomatik olaraq dərc olunur və linkiniz aktivləşir.",
   },
   {
-    q: "Davetiyemi yayınladıktan sonra düzenleyebilir miyim?",
-    a: "Evet, dashboard üzerinden bilgilerinizi ve fotoğraflarınızı istediğiniz zaman güncelleyebilirsiniz.",
+    q: "Dəvətnaməmi dərc etdikdən sonra redaktə edə bilərəm?",
+    a: "Bəli, dashboard üzərindən məlumatlarınızı və fotolarınızı istənilən vaxt yeniləyə bilərsiniz.",
   },
   {
-    q: "Kaç davetliye link gönderebilirim?",
-    a: "Sınır yoktur, linkinizi dilediğiniz kadar davetliyle paylaşabilirsiniz.",
+    q: "Neçə qonağa link göndərə bilərəm?",
+    a: "Limit yoxdur, linkinizi istədiyiniz qədər qonaqla paylaşa bilərsiniz.",
   },
   {
-    q: "Ek ücret var mı?",
-    a: "Hayır, tek seferlik ödeme sonrası ek bir ücret talep edilmez.",
+    q: "Əlavə haqq var mı?",
+    a: "Xeyr, tək dəfəlik ödənişdən sonra heç bir əlavə haqq tələb olunmur.",
   },
 ];
 
@@ -22,7 +22,7 @@ export function Faq() {
     <section id="faq" className="bg-white py-24">
       <div className="mx-auto max-w-3xl px-6">
         <div className="mb-12 text-center">
-          <h2 className="font-serif text-3xl text-ink sm:text-4xl">Sıkça Sorulan Sorular</h2>
+          <h2 className="font-serif text-3xl text-ink sm:text-4xl">Tez-tez Verilən Suallar</h2>
         </div>
         <div className="divide-y divide-ink/10">
           {faqs.map((faq) => (

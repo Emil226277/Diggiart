@@ -6,23 +6,23 @@ import { z } from "zod";
 import { getR2Client, getR2BucketName, getPublicUrl } from "@/lib/r2";
 import { ALLOWED_UPLOAD_CONTENT_TYPES, sanitizeFileName } from "@/lib/upload-shared";
 
-// Onboarding henüz giriş yapılmadan (misafir) ilerleyebildiği için bu route
-// kimlik doğrulaması istemez. draftToken, client'ta üretilen rastgele bir
-// UUID'dir — sadece dosyaları o onboarding oturumuna özgü bir klasörde
-// gruplamak için kullanılır.
+// Onboarding hələ daxil olmadan (qonaq kimi) irəliləyə bildiyi üçün bu route
+// kimlik doğrulaması tələb etmir. draftToken, client'da yaradılan təsadüfi
+// bir UUID'dir — yalnız faylları həmin onboarding sessiyasına aid bir
+// qovluqda qruplaşdırmaq üçün istifadə olunur.
 const presignSchema = z.object({
   fileName: z.string().min(1),
   contentType: z.enum(ALLOWED_UPLOAD_CONTENT_TYPES),
   draftToken: z
     .string()
-    .regex(/^[a-zA-Z0-9-]{8,64}$/, "Geçersiz draftToken"),
+    .regex(/^[a-zA-Z0-9-]{8,64}$/, "Yanlış draftToken"),
 });
 
 export async function POST(request: Request) {
   const body = await request.json();
   const parsed = presignSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Geçersiz istek" }, { status: 400 });
+    return NextResponse.json({ error: "Yanlış sorğu" }, { status: 400 });
   }
 
   const { fileName, contentType, draftToken } = parsed.data;

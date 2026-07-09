@@ -55,12 +55,12 @@ function SortableSectionRow({
       </button>
       <button type="button" onClick={onSelect} className="flex-1 truncate text-left text-sm">
         <span className="font-medium text-ink">{SECTION_TYPE_LABELS[section.type]}</span>
-        <span className="ml-1 text-xs text-ink/40">· {section.elements.length} eleman</span>
+        <span className="ml-1 text-xs text-ink/40">· {section.elements.length} element</span>
       </button>
       <button
         type="button"
         onClick={() => toggleVisibility(section.id)}
-        title={section.hidden ? "Göster" : "Gizle"}
+        title={section.hidden ? "Göstər" : "Gizlət"}
         className="rounded p-1 hover:bg-ink/5"
       >
         {section.hidden ? <EyeOff size={15} className="text-ink/30" /> : <Eye size={15} className="text-ink/50" />}
@@ -119,7 +119,7 @@ export function SectionsTab() {
         </SortableContext>
       </DndContext>
 
-      {sorted.length === 0 && <p className="mb-3 text-sm text-ink/40">Henüz bölüm yok.</p>}
+      {sorted.length === 0 && <p className="mb-3 text-sm text-ink/40">Hələ bölmə yoxdur.</p>}
 
       <div className="relative">
         <button
@@ -127,7 +127,7 @@ export function SectionsTab() {
           onClick={() => setShowTypePicker((v) => !v)}
           className="flex w-full items-center justify-center gap-1.5 rounded-lg border border-dashed border-ink/20 py-2.5 text-sm text-ink/60 hover:border-brand-400 hover:text-brand-600"
         >
-          <Plus size={15} /> Bölüm ekle
+          <Plus size={15} /> Bölmə əlavə et
         </button>
         {showTypePicker && (
           <div className="absolute z-10 mt-1 w-full rounded-lg border border-ink/10 bg-white p-1 shadow-lg">

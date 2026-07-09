@@ -15,15 +15,15 @@ interface RsvpRow {
 type Filter = "all" | "attending" | "not-attending";
 
 function toCsv(rows: RsvpRow[]) {
-  const header = ["Ad Soyad", "Telefon", "Katılım", "Kişi Sayısı", "Not", "Tarih"];
+  const header = ["Ad Soyad", "Telefon", "İştirak", "Qonaq Sayı", "Qeyd", "Tarix"];
   const lines = rows.map((r) =>
     [
       r.guestName,
       r.phone ?? "",
-      r.attending ? "Katılıyor" : "Katılmıyor",
+      r.attending ? "İştirak edir" : "İştirak etmir",
       String(r.guestCount),
       (r.note ?? "").replace(/\n/g, " "),
-      new Date(r.createdAt).toLocaleString("tr-TR"),
+      new Date(r.createdAt).toLocaleString("az-AZ"),
     ]
       .map((field) => `"${field.replace(/"/g, '""')}"`)
       .join(","),
@@ -64,9 +64,9 @@ export function RsvpTable({
         <div className="flex gap-2">
           {(
             [
-              ["all", "Tümü"],
-              ["attending", "Katılanlar"],
-              ["not-attending", "Katılmayanlar"],
+              ["all", "Hamısı"],
+              ["attending", "İştirak edənlər"],
+              ["not-attending", "İştirak etməyənlər"],
             ] as const
           ).map(([value, label]) => (
             <button
@@ -86,12 +86,12 @@ export function RsvpTable({
           onClick={handleExport}
           className="rounded-full border border-ink/15 px-4 py-1.5 text-sm hover:bg-ink/5"
         >
-          CSV İndir
+          CSV Yüklə
         </button>
       </div>
 
       {filtered.length === 0 ? (
-        <p className="text-ink/50">Henüz RSVP yanıtı yok.</p>
+        <p className="text-ink/50">Hələ RSVP cavabı yoxdur.</p>
       ) : (
         <div className="overflow-x-auto rounded-xl border border-ink/10">
           <table className="w-full text-left text-sm">
@@ -99,9 +99,9 @@ export function RsvpTable({
               <tr>
                 <th className="px-4 py-3">Ad Soyad</th>
                 <th className="px-4 py-3">Telefon</th>
-                <th className="px-4 py-3">Katılım</th>
-                <th className="px-4 py-3">Kişi</th>
-                <th className="px-4 py-3">Not</th>
+                <th className="px-4 py-3">İştirak</th>
+                <th className="px-4 py-3">Qonaq</th>
+                <th className="px-4 py-3">Qeyd</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-ink/10">
@@ -111,7 +111,7 @@ export function RsvpTable({
                   <td className="px-4 py-3">{r.phone ?? "—"}</td>
                   <td className="px-4 py-3">
                     <span className={r.attending ? "text-green-600" : "text-brand-600"}>
-                      {r.attending ? "Katılıyor" : "Katılmıyor"}
+                      {r.attending ? "İştirak edir" : "İştirak etmir"}
                     </span>
                   </td>
                   <td className="px-4 py-3">{r.guestCount}</td>

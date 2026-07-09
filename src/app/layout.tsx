@@ -3,9 +3,9 @@ import { AuthProvider } from "@/components/providers/AuthProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Diggiart — Dijital Düğün Davetiyesi",
+  title: "Diggiart — Rəqəmsal Toy Dəvətnaməsi",
   description:
-    "Zarif, dijital düğün davetiyeni dakikalar içinde oluştur. Tek fiyat, tek ödeme, sınırsız paylaşım.",
+    "Zərif, rəqəmsal toy dəvətnamənizi dəqiqələr içində yaradın. Tək qiymət, tək ödəniş, limitsiz paylaşım.",
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="tr">
+    <html lang="az">
       <body className="min-h-screen font-sans antialiased">
         <AuthProvider>{children}</AuthProvider>
       </body>

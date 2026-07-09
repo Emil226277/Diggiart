@@ -16,7 +16,7 @@ export function TextFields({
   return (
     <div className="space-y-3">
       <div>
-        <label className="mb-1 block text-xs text-ink/50">Font Ailesi</label>
+        <label className="mb-1 block text-xs text-ink/50">Şrift Ailəsi</label>
         <select
           className={inputClass}
           value={style.fontFamily ?? "Inter"}
@@ -31,7 +31,7 @@ export function TextFields({
       </div>
       <div className="grid grid-cols-2 gap-2">
         <div>
-          <label className="mb-1 block text-xs text-ink/50">Boyut</label>
+          <label className="mb-1 block text-xs text-ink/50">Ölçü</label>
           <input
             type="number"
             className={inputClass}
@@ -40,7 +40,7 @@ export function TextFields({
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs text-ink/50">Kalınlık</label>
+          <label className="mb-1 block text-xs text-ink/50">Qalınlıq</label>
           <select
             className={inputClass}
             value={style.fontWeight ?? 400}
@@ -55,7 +55,7 @@ export function TextFields({
         </div>
       </div>
       <div>
-        <label className="mb-1 block text-xs text-ink/50">Renk</label>
+        <label className="mb-1 block text-xs text-ink/50">Rəng</label>
         <input
           type="color"
           className="h-9 w-full rounded-md border border-ink/15"
@@ -64,7 +64,7 @@ export function TextFields({
         />
       </div>
       <div>
-        <label className="mb-1 block text-xs text-ink/50">Hizalama</label>
+        <label className="mb-1 block text-xs text-ink/50">Düzləmə</label>
         <div className="flex gap-1.5">
           {(["left", "center", "right"] as const).map((align) => (
             <button

@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   const rawBody = await request.text();
 
   if (!signature) {
-    return NextResponse.json({ error: "Eksik imza" }, { status: 400 });
+    return NextResponse.json({ error: "İmza çatışmır" }, { status: 400 });
   }
 
   let event: Stripe.Event;
@@ -22,8 +22,8 @@ export async function POST(request: Request) {
       process.env.STRIPE_WEBHOOK_SECRET ?? "",
     );
   } catch (error) {
-    console.error("Webhook imza doğrulaması başarısız:", error);
-    return NextResponse.json({ error: "Geçersiz imza" }, { status: 400 });
+    console.error("Webhook imza doğrulaması uğursuz oldu:", error);
+    return NextResponse.json({ error: "Yanlış imza" }, { status: 400 });
   }
 
   if (event.type === "checkout.session.completed") {

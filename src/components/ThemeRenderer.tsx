@@ -13,23 +13,23 @@ export interface ElementStyleOverride {
 
 export interface ThemeRendererProps {
   schema: BuilderThemeSchema;
-  /** boundTo alanlarını doldurmak için müşteri (veya demo) verisi. */
+  /** boundTo sahələrini doldurmaq üçün müştəri (və ya demo) məlumatı. */
   data?: BoundData;
-  /** Müşterinin özelleştirdiği elementler — { [elementId]: { color?, fontFamily? } }. */
+  /** Müştərinin fərdiləşdirdiyi elementlər — { [elementId]: { color?, fontFamily? } }. */
   customStyles?: Record<string, ElementStyleOverride> | null;
-  /** true ise elementler tıklanabilir hale gelir (admin builder canvas'ı için). */
+  /** true olarsa elementlər klikləvə bilən olur (admin builder canvas'ı üçün). */
   editable?: boolean;
   device?: DeviceView;
-  /** editable=true iken seçili elementi vurgulamak için (seçim state'i builder'da tutulur). */
+  /** editable=true olarkən seçili elementi vurğulamaq üçün (seçim state'i builder'da saxlanılır). */
   selectedElementId?: string | null;
   onElementSelect?: (sectionId: string, elementId: string) => void;
   className?: string;
 }
 
 /**
- * Saf render fonksiyonu: schema + data alır, section/element'leri
- * elements[].position değerlerine göre mutlak konumlandırarak render eder.
- * Seçim/sürükleme mantığı barındırmaz — bunlar builder tarafında tutulur.
+ * Saf render funksiyası: schema + data alır, section/element'ləri
+ * elements[].position dəyərlərinə görə mütləq mövqeləndirərək render edir.
+ * Seçim/sürükləmə məntiqini daşımır — bunlar builder tərəfində saxlanılır.
  */
 export function ThemeRenderer({
   schema,
@@ -66,7 +66,7 @@ export function ThemeRenderer({
   );
 }
 
-/** Element.style'ı, varsa müşterinin customStyles override'ıyla birleştirir. */
+/** Element.style'ı, varsa müştərinin customStyles override'ı ilə birləşdirir. */
 function applyCustomStyle(
   element: ThemeElement,
   customStyles: Record<string, ElementStyleOverride> | null | undefined,

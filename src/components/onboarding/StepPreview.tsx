@@ -25,8 +25,8 @@ export function StepPreview() {
   const schema = theme?.publishedSchema as BuilderThemeSchema | null | undefined;
 
   const boundData = mapInvitationToBoundData({
-    brideName: brideName || "Gelin",
-    groomName: groomName || "Damat",
+    brideName: brideName || "Gəlin",
+    groomName: groomName || "Bəy",
     weddingDate: weddingDate ? new Date(weddingDate) : new Date(),
     venueName,
     venueAddress,
@@ -38,7 +38,7 @@ export function StepPreview() {
   return (
     <div>
       <div className="mb-6 flex items-center justify-between">
-        <h2 className="font-serif text-2xl text-ink">Önizleme</h2>
+        <h2 className="font-serif text-2xl text-ink">Önbaxış</h2>
         <div className="flex items-center gap-1 rounded-full bg-ink/5 p-1">
           <button
             type="button"
@@ -72,20 +72,20 @@ export function StepPreview() {
             className="mx-auto shadow-xl"
           />
         ) : (
-          <p className="py-20 text-center text-ink/50">Bu tema için önizleme şeması bulunamadı.</p>
+          <p className="py-20 text-center text-ink/50">Bu tema üçün önbaxış sxemi tapılmadı.</p>
         )}
       </div>
 
       <div className="mt-8 flex justify-between">
         <button type="button" onClick={() => setStep(2)} className="text-ink/50 hover:text-ink">
-          Düzenle
+          Redaktə Et
         </button>
         <button
           type="button"
           onClick={() => setStep(4)}
           className="rounded-full bg-brand-500 px-8 py-3 font-medium text-white transition hover:bg-brand-600"
         >
-          Devam Et
+          Davam Et
         </button>
       </div>
     </div>

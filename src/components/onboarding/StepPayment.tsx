@@ -28,7 +28,7 @@ function InlineAuth() {
       });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setError(data.error ?? "Kayıt sırasında bir hata oluştu");
+        setError(data.error ?? "Qeydiyyat zamanı xəta baş verdi");
         setLoading(false);
         return;
       }
@@ -37,15 +37,15 @@ function InlineAuth() {
     const result = await signIn("credentials", { email, password, redirect: false });
     setLoading(false);
     if (result?.error) {
-      setError("E-posta veya parola hatalı");
+      setError("E-poçt və ya şifrə yanlışdır");
     }
   }
 
   return (
     <div className="mx-auto max-w-sm">
       <p className="mb-6 text-center text-sm text-ink/60">
-        Ödemeye devam etmek için hesabınıza giriş yapın veya hesap oluşturun. Bilgileriniz
-        kaybolmaz.
+        Ödənişə davam etmək üçün hesabınıza daxil olun və ya hesab yaradın. Məlumatlarınız
+        itmir.
       </p>
       <div className="mb-4 flex rounded-full bg-ink/5 p-1">
         <button
@@ -55,7 +55,7 @@ function InlineAuth() {
             mode === "register" ? "bg-white shadow-sm" : "text-ink/50"
           }`}
         >
-          Kayıt Ol
+          Qeydiyyatdan Keç
         </button>
         <button
           type="button"
@@ -64,7 +64,7 @@ function InlineAuth() {
             mode === "login" ? "bg-white shadow-sm" : "text-ink/50"
           }`}
         >
-          Giriş Yap
+          Daxil Ol
         </button>
       </div>
       <form onSubmit={handleSubmit} className="space-y-3">
@@ -79,7 +79,7 @@ function InlineAuth() {
         <input
           type="email"
           required
-          placeholder="E-posta"
+          placeholder="E-poçt"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className={inputClass}
@@ -88,7 +88,7 @@ function InlineAuth() {
           type="password"
           required
           minLength={8}
-          placeholder="Parola"
+          placeholder="Şifrə"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           className={inputClass}
@@ -99,7 +99,7 @@ function InlineAuth() {
           disabled={loading}
           className="w-full rounded-full bg-brand-500 px-6 py-3 font-medium text-white transition hover:bg-brand-600 disabled:opacity-60"
         >
-          {loading ? "Bekleyin..." : mode === "register" ? "Kayıt Ol ve Devam Et" : "Giriş Yap ve Devam Et"}
+          {loading ? "Gözləyin..." : mode === "register" ? "Qeydiyyatdan Keç və Davam Et" : "Daxil Ol və Davam Et"}
         </button>
       </form>
     </div>
@@ -127,29 +127,29 @@ export function StepPayment({ formattedPrice }: { formattedPrice: string }) {
 
       const data = await res.json();
       if (!res.ok || !data.url) {
-        throw new Error(data.error ?? "Ödeme başlatılamadı");
+        throw new Error(data.error ?? "Ödəniş başladıla bilmədi");
       }
 
       window.location.href = data.url;
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Bir hata oluştu");
+      setError(err instanceof Error ? err.message : "Xəta baş verdi");
       setLoading(false);
     }
   }
 
   return (
     <div>
-      <h2 className="mb-8 text-center font-serif text-2xl text-ink">Ödeme</h2>
+      <h2 className="mb-8 text-center font-serif text-2xl text-ink">Ödəniş</h2>
 
       {status === "loading" ? (
-        <p className="text-center text-ink/50">Yükleniyor...</p>
+        <p className="text-center text-ink/50">Yüklənir...</p>
       ) : !session ? (
         <InlineAuth />
       ) : (
         <div className="text-center">
           <p className="mx-auto mb-8 max-w-md text-ink/60">
-            Ödemeniz tamamlandığında davetiyeniz otomatik olarak yayınlanacak ve size özel
-            link e-posta ile gönderilecek.
+            Ödənişiniz tamamlandıqda dəvətnaməniz avtomatik olaraq dərc olunacaq və sizə xüsusi
+            link e-poçt vasitəsilə göndəriləcək.
           </p>
           <p className="mb-8 font-serif text-4xl text-brand-600">{formattedPrice}</p>
           {error && <p className="mb-4 text-sm text-brand-600">{error}</p>}
@@ -159,7 +159,7 @@ export function StepPayment({ formattedPrice }: { formattedPrice: string }) {
             disabled={loading}
             className="rounded-full bg-brand-500 px-10 py-3.5 font-medium text-white transition hover:bg-brand-600 disabled:opacity-60"
           >
-            {loading ? "Yönlendiriliyor..." : "Stripe ile Öde"}
+            {loading ? "Yönləndirilir..." : "Stripe ilə Ödə"}
           </button>
         </div>
       )}

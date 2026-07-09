@@ -10,7 +10,7 @@ export function ButtonElementContent({
   data: BoundData;
   interactive: boolean;
 }) {
-  const label = resolveBoundValue(element.boundTo, element.content || "Buton", data);
+  const label = resolveBoundValue(element.boundTo, element.content || "Düymə", data);
   const style = element.style;
 
   const content = (

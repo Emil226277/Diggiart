@@ -20,7 +20,7 @@ export function AddToCalendarButton({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "davet.ics";
+    a.download = "toy.ics";
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -34,7 +34,7 @@ export function AddToCalendarButton({
         onClick={handleDownloadIcs}
         className="flex items-center gap-2 rounded-full border border-ink/15 px-5 py-2.5 text-sm font-medium hover:bg-ink/5"
       >
-        <CalendarPlus size={16} /> Takvime Ekle (.ics)
+        <CalendarPlus size={16} /> Təqvimə Əlavə Et (.ics)
       </button>
       <a
         href={googleUrl}
@@ -42,7 +42,7 @@ export function AddToCalendarButton({
         rel="noreferrer"
         className="flex items-center gap-2 rounded-full border border-ink/15 px-5 py-2.5 text-sm font-medium hover:bg-ink/5"
       >
-        <CalendarPlus size={16} /> Google Takvim
+        <CalendarPlus size={16} /> Google Təqvim
       </a>
     </div>
   );

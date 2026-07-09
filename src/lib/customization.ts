@@ -11,7 +11,7 @@ export interface CustomizableElementInfo {
   defaultFont?: string;
 }
 
-/** Admin'in customerPermissions ile işaretlediği, müşterinin özelleştirebileceği elementleri toplar. */
+/** Admin-in customerPermissions ilə işarətlədiyi, müştərinin fərdiləşdirə biləcəyi elementləri toplayır. */
 export function getCustomizableElements(
   schema: BuilderThemeSchema | null | undefined,
 ): CustomizableElementInfo[] {

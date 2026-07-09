@@ -17,7 +17,7 @@ export function CustomizationPanel({ schema }: { schema: BuilderThemeSchema | nu
 
   return (
     <div>
-      <h3 className="mb-3 font-medium text-ink">Renk ve Font Özelleştirme</h3>
+      <h3 className="mb-3 font-medium text-ink">Rəng və Şrift Fərdiləşdirmə</h3>
       <div className="space-y-3">
         {customizable.map((item) => {
           const current = customStyles[item.elementId] ?? {};
@@ -29,7 +29,7 @@ export function CustomizationPanel({ schema }: { schema: BuilderThemeSchema | nu
               <span className="min-w-[140px] flex-1 text-sm text-ink/70">{item.label}</span>
               {item.canEditColor && (
                 <label className="flex items-center gap-2 text-xs text-ink/50">
-                  Renk
+                  Rəng
                   <input
                     type="color"
                     value={current.color ?? item.defaultColor ?? "#2b2320"}
@@ -40,7 +40,7 @@ export function CustomizationPanel({ schema }: { schema: BuilderThemeSchema | nu
               )}
               {item.canEditFont && (
                 <label className="flex items-center gap-2 text-xs text-ink/50">
-                  Font
+                  Şrift
                   <select
                     value={current.fontFamily ?? item.defaultFont ?? AVAILABLE_FONTS[0]}
                     onChange={(e) => setCustomStyle(item.elementId, { fontFamily: e.target.value })}

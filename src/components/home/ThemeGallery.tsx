@@ -14,13 +14,13 @@ export function ThemeGallery({ themes }: { themes: GalleryTheme[] }) {
       <div className="mb-12 text-center">
         <h2 className="font-serif text-3xl text-ink sm:text-4xl">Temalar</h2>
         <p className="mx-auto mt-3 max-w-xl text-ink/60">
-          Her zevke uygun, özenle tasarlanmış davetiye temalarından birini seçin.
+          Hər zövqə uyğun, diqqətlə hazırlanmış dəvətnamə temalarından birini seçin.
         </p>
       </div>
 
       {themes.length === 0 ? (
         <p className="text-center text-ink/50">
-          Yayınlanmış tema bulunamadı. Yakında burada olacak.
+          Dərc olunmuş tema tapılmadı. Tezliklə burada olacaq.
         </p>
       ) : (
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -47,7 +47,7 @@ export function ThemeGallery({ themes }: { themes: GalleryTheme[] }) {
               <div className="p-4">
                 <h3 className="font-serif text-lg text-ink">{theme.name}</h3>
                 <span className="mt-1 inline-block text-sm text-brand-600">
-                  Bu temayı seç →
+                  Bu temanı seçin →
                 </span>
               </div>
             </Link>

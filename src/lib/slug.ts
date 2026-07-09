@@ -19,10 +19,10 @@ export function slugifyNames(brideName: string, groomName: string) {
 }
 
 /**
- * Gelin-damat adına dayalı bir slug üretir; çakışırsa sonuna -2, -3 ... ekler.
+ * Gəlin-bəy adına əsaslanan slug yaradır; toqquşarsa sonuna -2, -3 ... əlavə edir.
  */
 export async function generateUniqueInvitationSlug(brideName: string, groomName: string) {
-  const base = slugifyBase(brideName, groomName) || "davetiye";
+  const base = slugifyBase(brideName, groomName) || "devetname";
 
   let candidate = base;
   let suffix = 2;

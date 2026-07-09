@@ -1,8 +1,8 @@
 import type { BoundData } from "@/lib/demo-bound-data";
 
-export function formatWeddingDate(date: Date | string, language: "tr" | "en" = "tr") {
+export function formatWeddingDate(date: Date | string, language: "az" | "en" = "az") {
   const d = new Date(date);
-  return new Intl.DateTimeFormat(language === "tr" ? "tr-TR" : "en-US", {
+  return new Intl.DateTimeFormat(language === "az" ? "az-AZ" : "en-US", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -18,11 +18,11 @@ export interface InvitationForBoundData {
   venueName?: string | null;
   venueAddress?: string | null;
   storyText?: string | null;
-  language?: "tr" | "en";
+  language?: "az" | "en";
   photos: Array<{ url: string }>;
 }
 
-/** Gerçek (veya taslak) davetiye verisini ThemeRenderer'ın beklediği BoundData şekline çevirir. */
+/** Əsl (və ya taslaq) dəvətnamə məlumatını ThemeRenderer-in gözlədiyi BoundData formasına çevirir. */
 export function mapInvitationToBoundData(invitation: InvitationForBoundData): BoundData {
   const photoEntries = Object.fromEntries(
     invitation.photos.map((photo, index) => [`photo_${index + 1}`, photo.url]),
@@ -31,7 +31,7 @@ export function mapInvitationToBoundData(invitation: InvitationForBoundData): Bo
   return {
     brideName: invitation.brideName,
     groomName: invitation.groomName,
-    weddingDate: formatWeddingDate(invitation.weddingDate, invitation.language ?? "tr"),
+    weddingDate: formatWeddingDate(invitation.weddingDate, invitation.language ?? "az"),
     venueName: invitation.venueName ?? undefined,
     venueAddress: invitation.venueAddress ?? undefined,
     storyText: invitation.storyText ?? undefined,

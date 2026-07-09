@@ -38,7 +38,7 @@ function OnboardingSuccessContent() {
           return;
         }
       } catch {
-        // sessizce tekrar dene
+        // səssizcə yenidən cəhd et
       }
 
       if (!cancelled) setAttempts((a) => a + 1);
@@ -53,13 +53,13 @@ function OnboardingSuccessContent() {
   if (failed) {
     return (
       <>
-        <h1 className="mb-3 font-serif text-2xl text-ink">Davetiyeniz hazırlanıyor</h1>
+        <h1 className="mb-3 font-serif text-2xl text-ink">Dəvətnaməniz hazırlanır</h1>
         <p className="mb-6 max-w-md text-ink/60">
-          Ödemeniz alındı, davetiyenizin yayınlanması biraz zaman alıyor. Birkaç dakika sonra
-          dashboard&apos;unuzdan kontrol edebilirsiniz.
+          Ödənişiniz alındı, dəvətnamənizin dərc olunması bir az vaxt alır. Bir neçə dəqiqədən
+          sonra dashboard&apos;unuzdan yoxlaya bilərsiniz.
         </p>
         <a href="/dashboard" className="rounded-full bg-brand-500 px-6 py-3 text-white hover:bg-brand-600">
-          Dashboard&apos;a Git
+          Dashboard&apos;a Get
         </a>
       </>
     );
@@ -68,8 +68,8 @@ function OnboardingSuccessContent() {
   return (
     <>
       <div className="mb-6 h-10 w-10 animate-spin rounded-full border-4 border-brand-200 border-t-brand-500" />
-      <h1 className="mb-2 font-serif text-2xl text-ink">Ödemeniz onaylandı</h1>
-      <p className="text-ink/60">Davetiyeniz hazırlanıyor, birazdan yönlendirileceksiniz...</p>
+      <h1 className="mb-2 font-serif text-2xl text-ink">Ödənişiniz təsdiqləndi</h1>
+      <p className="text-ink/60">Dəvətnaməniz hazırlanır, tezliklə yönləndiriləcəksiniz...</p>
     </>
   );
 }

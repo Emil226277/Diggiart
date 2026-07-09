@@ -20,7 +20,7 @@ export function MusicUploader() {
       const { publicUrl } = await uploadOnboardingAssetToR2(file, draftToken);
       updateDetails({ musicUrl: publicUrl });
     } catch {
-      setError("Yükleme başarısız oldu");
+      setError("Yükləmə uğursuz oldu");
     } finally {
       setUploading(false);
     }
@@ -47,7 +47,7 @@ export function MusicUploader() {
           disabled={uploading}
         />
       )}
-      {uploading && <p className="mt-2 text-sm text-ink/50">Yükleniyor...</p>}
+      {uploading && <p className="mt-2 text-sm text-ink/50">Yüklənir...</p>}
       {error && <p className="mt-2 text-sm text-brand-600">{error}</p>}
     </div>
   );

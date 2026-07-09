@@ -10,20 +10,20 @@ const rsvpSchema = z.object({
   note: z.string().optional(),
 });
 
-// Next.js, aynı path seviyesindeki dinamik segmentlerin aynı parametre adını
-// kullanmasını zorunlu kılıyor (bu klasör [id]/route.ts ile paylaşılıyor),
-// bu yüzden segment adı "id" ama burada gerçek Invitation.slug değeri gelir
-// (POST /api/invitations/<slug>/rsvp — herkese açık, kimlik doğrulama yok).
+// Next.js eyni path səviyyəsindəki dinamik seqmentlərin eyni parametr adını
+// istifadə etməsini tələb edir (bu qovluq [id]/route.ts ilə paylaşılır),
+// buna görə seqment adı "id"-dir, amma burada əslində Invitation.slug dəyəri gəlir
+// (POST /api/invitations/<slug>/rsvp — hər kəsə açıqdır, kimlik doğrulama yoxdur).
 export async function POST(request: Request, { params }: { params: { id: string } }) {
   const body = await request.json();
   const parsed = rsvpSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Geçersiz istek" }, { status: 400 });
+    return NextResponse.json({ error: "Yanlış sorğu" }, { status: 400 });
   }
 
   const invitation = await prisma.invitation.findUnique({ where: { slug: params.id } });
   if (!invitation || invitation.status !== "published") {
-    return NextResponse.json({ error: "Davetiye bulunamadı" }, { status: 404 });
+    return NextResponse.json({ error: "Dəvətnamə tapılmadı" }, { status: 404 });
   }
 
   const rsvp = await prisma.rsvp.create({

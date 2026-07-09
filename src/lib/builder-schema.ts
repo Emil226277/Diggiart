@@ -3,10 +3,10 @@ import { z } from "zod";
 // ============================================
 // Admin Tema Builder — Theme.schema / publishedSchema JSON formatı
 //
-// Bu, müşteri tarafındaki eski blok-tabanlı ThemeSchema'dan (src/types/theme.ts)
-// FARKLI, serbest konumlandırmalı (canvas) bir formattır. Müşteri tarafı
-// (onboarding, /invite/[slug]) henüz bu formata geçmedi — sadece admin
-// builder bunu üretir/düzenler.
+// Bu, müştəri tərəfindəki köhnə blok-əsaslı ThemeSchema-dan (src/types/theme.ts)
+// FƏRQLİ, sərbəst yerləşdirməli (canvas) bir formatdır. Müştəri tərəfi
+// (onboarding, /invite/[slug]) hələ bu formata keçməyib — yalnız admin
+// builder bunu yaradır/redaktə edir.
 // ============================================
 
 export const ELEMENT_TYPES = [
@@ -49,8 +49,8 @@ export const positionSchema = z.object({
 });
 export type ElementPosition = z.infer<typeof positionSchema>;
 
-// Tüm element tiplerinin stil alanlarının üst kümesi (tümü opsiyonel).
-// Sağ panel, element.type'a göre yalnızca ilgili alanları gösterir.
+// Bütün element tiplərinin stil sahələrinin üst çoxluğu (hamısı opsional).
+// Sağ panel, element.type-a görə yalnız uyğun sahələri göstərir.
 export const elementStyleSchema = z
   .object({
     // text / button
@@ -91,13 +91,13 @@ export type CustomerPermissions = z.infer<typeof customerPermissionsSchema>;
 export const elementSchema = z.object({
   id: z.string(),
   type: elementTypeSchema,
-  /** null ise sabit içerik (content/src) kullanılır; değilse müşteri verisine bağlıdır. */
+  /** null olarsa sabit məzmun (content/src) istifadə olunur; deyilsə müştəri məlumatına bağlıdır. */
   boundTo: z.string().nullable().default(null),
-  /** Sabit metin / buton etiketi / ikon adı fallback'i. */
+  /** Sabit mətn / düymə etiketi / ikon adı fallback-i. */
   content: z.string().default(""),
-  /** image/video elementleri için R2 URL'i (boundTo null iken). */
+  /** image/video elementləri üçün R2 URL-i (boundTo null olduqda). */
   src: z.string().default(""),
-  /** button elementi için link hedefi (ör. "#rsvp"). */
+  /** button elementi üçün link hədəfi (məs. "#rsvp"). */
   href: z.string().default(""),
   position: positionSchema,
   style: elementStyleSchema.default({}),
@@ -141,37 +141,37 @@ export function emptyThemeSchema(): BuilderThemeSchema {
 
 export const SECTION_TYPE_LABELS: Record<SectionType, string> = {
   hero: "Hero",
-  names: "İsimler",
+  names: "Adlar",
   countdown: "Geri Sayım",
-  gallery: "Galeri",
+  gallery: "Qalereya",
   timeline: "Timeline",
-  menu: "Menü",
-  venue: "Mekan",
-  gift: "Hediye",
+  menu: "Menyu",
+  venue: "Məkan",
+  gift: "Hədiyyə",
   rsvp: "RSVP",
   footer: "Footer",
   blank: "Boş",
 };
 
 export const ELEMENT_TYPE_LABELS: Record<ElementType, string> = {
-  text: "Metin",
-  image: "Foto Çerçevesi",
+  text: "Mətn",
+  image: "Foto Çərçivəsi",
   icon: "İkon",
-  shape: "Dekoratif Şekil",
-  video: "Video Bloğu",
-  button: "Buton",
-  spacer: "Boşluk",
+  shape: "Dekorativ Forma",
+  video: "Video Blok",
+  button: "Düymə",
+  spacer: "Boşluq",
 };
 
-// Müşteri verisine bağlanabilecek alanlar — sağ panelde "Veri Bağlama" dropdown'ı.
+// Müştəri məlumatına bağlana biləcək sahələr — sağ paneldəki "Məlumat Bağlama" dropdown'ı.
 export const BOUND_FIELD_OPTIONS: Array<{ value: string | null; label: string }> = [
-  { value: null, label: "Sabit içerik" },
-  { value: "brideName", label: "Gelin Adı" },
-  { value: "groomName", label: "Damat Adı" },
-  { value: "weddingDate", label: "Düğün Tarihi" },
-  { value: "venueName", label: "Mekan Adı" },
-  { value: "venueAddress", label: "Mekan Adresi" },
-  { value: "storyText", label: "Hikaye Metni" },
+  { value: null, label: "Sabit məzmun" },
+  { value: "brideName", label: "Gəlinin Adı" },
+  { value: "groomName", label: "Bəyin Adı" },
+  { value: "weddingDate", label: "Toy Tarixi" },
+  { value: "venueName", label: "Məkan Adı" },
+  { value: "venueAddress", label: "Məkan Ünvanı" },
+  { value: "storyText", label: "Hekayə Mətni" },
   ...Array.from({ length: 10 }, (_, i) => ({
     value: `photo_${i + 1}`,
     label: `Foto ${i + 1}`,
@@ -235,18 +235,18 @@ export function createSectionFromType(type: SectionType, order: number): Section
     case "hero":
       base.height = "100vh";
       base.elements = [
-        textElement(null, "Düğünümüze Davetlisiniz", 120, 260, 600, 22),
-        textElement("brideName", "Gelin", 120, 320, 280, 56),
-        textElement("groomName", "Damat", 440, 320, 280, 56),
-        textElement("weddingDate", "Tarih", 120, 420, 600, 20),
+        textElement(null, "Toyumuza Dəvətlisiniz", 120, 260, 600, 22),
+        textElement("brideName", "Gəlin", 120, 320, 280, 56),
+        textElement("groomName", "Bəy", 440, 320, 280, 56),
+        textElement("weddingDate", "Tarix", 120, 420, 600, 20),
       ];
       break;
     case "names":
       base.height = "60vh";
       base.elements = [
-        textElement("brideName", "Gelin", 80, 100, 300, 48),
+        textElement("brideName", "Gəlin", 80, 100, 300, 48),
         textElement(null, "&", 380, 110, 60, 40),
-        textElement("groomName", "Damat", 460, 100, 300, 48),
+        textElement("groomName", "Bəy", 460, 100, 300, 48),
       ];
       break;
     case "countdown":
@@ -256,9 +256,9 @@ export function createSectionFromType(type: SectionType, order: number): Section
     case "footer":
       base.height = "30vh";
       base.elements = [
-        textElement("brideName", "Gelin", 260, 60, 120, 28),
+        textElement("brideName", "Gəlin", 260, 60, 120, 28),
         textElement(null, "&", 380, 60, 40, 28),
-        textElement("groomName", "Damat", 420, 60, 120, 28),
+        textElement("groomName", "Bəy", 420, 60, 120, 28),
       ];
       break;
     default:
@@ -319,9 +319,9 @@ export function defaultStyleForType(type: ElementType): ElementStyle {
 export function defaultContentForType(type: ElementType): string {
   switch (type) {
     case "text":
-      return "Yeni Metin";
+      return "Yeni Mətn";
     case "button":
-      return "Buton";
+      return "Düymə";
     default:
       return "";
   }

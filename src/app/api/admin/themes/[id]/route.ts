@@ -13,26 +13,26 @@ const updateSchema = z.object({
 
 export async function GET(_request: Request, { params }: { params: { id: string } }) {
   const session = await requireAdminSession();
-  if (!session) return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
+  if (!session) return NextResponse.json({ error: "İcazəsiz giriş" }, { status: 403 });
 
   const theme = await prisma.theme.findUnique({ where: { id: params.id } });
-  if (!theme) return NextResponse.json({ error: "Bulunamadı" }, { status: 404 });
+  if (!theme) return NextResponse.json({ error: "Tapılmadı" }, { status: 404 });
 
   return NextResponse.json(theme);
 }
 
 export async function PATCH(request: Request, { params }: { params: { id: string } }) {
   const session = await requireAdminSession();
-  if (!session) return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 403 });
+  if (!session) return NextResponse.json({ error: "İcazəsiz giriş" }, { status: 403 });
 
   const body = await request.json();
   const parsed = updateSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Geçersiz istek", issues: parsed.error.issues }, { status: 400 });
+    return NextResponse.json({ error: "Yanlış sorğu", issues: parsed.error.issues }, { status: 400 });
   }
 
   const theme = await prisma.theme.findUnique({ where: { id: params.id } });
-  if (!theme) return NextResponse.json({ error: "Bulunamadı" }, { status: 404 });
+  if (!theme) return NextResponse.json({ error: "Tapılmadı" }, { status: 404 });
 
   const updated = await prisma.theme.update({
     where: { id: params.id },
@@ -42,7 +42,7 @@ export async function PATCH(request: Request, { params }: { params: { id: string
       schema: parsed.data.schema
         ? (parsed.data.schema as unknown as Prisma.InputJsonValue)
         : undefined,
-      // Yayınlarken mevcut (veya bu istekle gelen) şemayı publishedSchema olarak dondur.
+      // Dərc edərkən mövcud (və ya bu sorğuyla gələn) sxemi publishedSchema olaraq dondur.
       publishedSchema:
         parsed.data.status === "published"
           ? ((parsed.data.schema ?? theme.schema) as unknown as Prisma.InputJsonValue)

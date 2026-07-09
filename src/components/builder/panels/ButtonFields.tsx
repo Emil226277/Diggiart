@@ -19,7 +19,7 @@ export function ButtonFields({
   return (
     <div className="space-y-3">
       <div>
-        <label className="mb-1 block text-xs text-ink/50">Link (ör. #rsvp)</label>
+        <label className="mb-1 block text-xs text-ink/50">Link (məs. #rsvp)</label>
         <input
           value={href}
           onChange={(e) => onHrefChange(e.target.value)}
@@ -28,7 +28,7 @@ export function ButtonFields({
         />
       </div>
       <div>
-        <label className="mb-1 block text-xs text-ink/50">Arka Plan Rengi</label>
+        <label className="mb-1 block text-xs text-ink/50">Arxa Fon Rəngi</label>
         <input
           type="color"
           className="h-9 w-full rounded-md border border-ink/15"
@@ -37,7 +37,7 @@ export function ButtonFields({
         />
       </div>
       <div>
-        <label className="mb-1 block text-xs text-ink/50">Metin Rengi</label>
+        <label className="mb-1 block text-xs text-ink/50">Mətn Rəngi</label>
         <input
           type="color"
           className="h-9 w-full rounded-md border border-ink/15"
@@ -47,7 +47,7 @@ export function ButtonFields({
       </div>
       <div>
         <label className="mb-1 block text-xs text-ink/50">
-          Köşe Yuvarlaklığı ({style.borderRadius ?? 999}px)
+          Küncün Yumruluğu ({style.borderRadius ?? 999}px)
         </label>
         <input
           type="range"
@@ -59,7 +59,7 @@ export function ButtonFields({
         />
       </div>
       <div>
-        <label className="mb-1 block text-xs text-ink/50">Yazı Boyutu</label>
+        <label className="mb-1 block text-xs text-ink/50">Yazı Ölçüsü</label>
         <input
           type="number"
           className={inputClass}

@@ -9,18 +9,18 @@ import { checkoutDraftPayloadSchema } from "@/lib/checkout-draft";
 export async function POST(request: Request) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 401 });
+    return NextResponse.json({ error: "İcazəsiz giriş" }, { status: 401 });
   }
 
   const body = await request.json();
   const parsed = checkoutDraftPayloadSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Geçersiz istek", issues: parsed.error.issues }, { status: 400 });
+    return NextResponse.json({ error: "Yanlış sorğu", issues: parsed.error.issues }, { status: 400 });
   }
 
   const theme = await prisma.theme.findUnique({ where: { id: parsed.data.themeId } });
   if (!theme || theme.status !== "published") {
-    return NextResponse.json({ error: "Tema bulunamadı" }, { status: 404 });
+    return NextResponse.json({ error: "Tema tapılmadı" }, { status: 404 });
   }
 
   const draft = await prisma.checkoutDraft.create({
@@ -42,7 +42,7 @@ export async function POST(request: Request) {
           currency: getPriceCurrency(),
           unit_amount: getPriceAmount(),
           product_data: {
-            name: "Diggiart Dijital Düğün Davetiyesi",
+            name: "Diggiart Rəqəmsal Toy Dəvətnaməsi",
             description: `${parsed.data.brideName} & ${parsed.data.groomName}`,
           },
         },

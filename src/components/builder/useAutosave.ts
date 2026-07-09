@@ -4,7 +4,7 @@ import { saveThemeSchema } from "@/lib/builder-api";
 
 const DEBOUNCE_MS = 2000;
 
-/** Şema veya tema adı değiştikten 2sn sonra otomatik olarak kaydeder. */
+/** Sxem və ya tema adı dəyişdikdən 2sn sonra avtomatik olaraq yadda saxlayır. */
 export function useAutosave() {
   const themeId = useBuilderStore((s) => s.themeId);
   const themeName = useBuilderStore((s) => s.themeName);

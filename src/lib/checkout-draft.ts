@@ -1,8 +1,8 @@
 import { z } from "zod";
 
-// Onboarding'de toplanan ve ödeme öncesi CheckoutDraft.payload olarak saklanan
-// tüm form verisinin şeması. Hem /api/checkout (yazarken) hem de webhook
-// (okurken) bu şemayla doğrular.
+// Onboarding zamanı toplanan və ödənişdən əvvəl CheckoutDraft.payload kimi
+// saxlanılan bütün forma məlumatının sxemi. Həm /api/checkout (yazarkən)
+// həm də webhook (oxuyarkən) bu sxemlə doğrulanır.
 export const checkoutDraftPayloadSchema = z.object({
   themeId: z.string().min(1),
   brideName: z.string().min(1),
@@ -11,7 +11,7 @@ export const checkoutDraftPayloadSchema = z.object({
   venueName: z.string().optional(),
   venueAddress: z.string().optional(),
   storyText: z.string().optional(),
-  language: z.enum(["tr", "en"]).default("tr"),
+  language: z.enum(["az", "en"]).default("az"),
   timelineItems: z
     .array(
       z.object({

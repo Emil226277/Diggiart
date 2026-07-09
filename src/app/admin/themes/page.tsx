@@ -20,7 +20,7 @@ export default async function AdminThemesPage() {
         <div>
           <h1 className="font-serif text-3xl text-ink">Temalar</h1>
           <p className="mt-1 text-sm text-ink/50">
-            Yeni bir tema oluşturun ve builder ile serbest sürükle-bırak tasarlayın.
+            Yeni bir tema yaradın və builder ilə sərbəst sürüklə-burax dizayn edin.
           </p>
         </div>
       </div>

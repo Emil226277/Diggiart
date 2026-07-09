@@ -18,7 +18,7 @@ const updateSchema = z.object({
   venueName: z.string().optional().nullable(),
   venueAddress: z.string().optional().nullable(),
   storyText: z.string().optional().nullable(),
-  language: z.enum(["tr", "en"]).optional(),
+  language: z.enum(["az", "en"]).optional(),
   customStyles: customStylesSchema.optional(),
   musicUrl: z.string().optional().nullable(),
   giftEnabled: z.boolean().optional(),
@@ -46,7 +46,7 @@ const updateSchema = z.object({
 export async function GET(_request: Request, { params }: { params: { id: string } }) {
   const { invitation } = await requireOwnedInvitation(params.id);
   if (!invitation) {
-    return NextResponse.json({ error: "Bulunamadı" }, { status: 404 });
+    return NextResponse.json({ error: "Tapılmadı" }, { status: 404 });
   }
 
   const full = await prisma.invitation.findUnique({
@@ -60,7 +60,7 @@ export async function GET(_request: Request, { params }: { params: { id: string 
   });
 
   if (!full) {
-    return NextResponse.json({ error: "Bulunamadı" }, { status: 404 });
+    return NextResponse.json({ error: "Tapılmadı" }, { status: 404 });
   }
 
   return NextResponse.json({
@@ -72,13 +72,13 @@ export async function GET(_request: Request, { params }: { params: { id: string 
 export async function PATCH(request: Request, { params }: { params: { id: string } }) {
   const { invitation } = await requireOwnedInvitation(params.id);
   if (!invitation) {
-    return NextResponse.json({ error: "Bulunamadı" }, { status: 404 });
+    return NextResponse.json({ error: "Tapılmadı" }, { status: 404 });
   }
 
   const body = await request.json();
   const parsed = updateSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Geçersiz istek" }, { status: 400 });
+    return NextResponse.json({ error: "Yanlış sorğu" }, { status: 400 });
   }
 
   const { timelineItems, menuItems, ...scalarFields } = parsed.data;

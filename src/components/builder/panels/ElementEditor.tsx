@@ -52,7 +52,7 @@ export function ElementEditor({ sectionId, element }: { sectionId: string; eleme
       {showsStaticContent && (
         <div>
           <label className="mb-1 block text-xs text-ink/50">
-            {element.type === "button" ? "Buton Etiketi" : "Sabit Metin"}
+            {element.type === "button" ? "Düymə Etiketi" : "Sabit Mətn"}
           </label>
           <textarea
             value={element.content}
@@ -64,22 +64,22 @@ export function ElementEditor({ sectionId, element }: { sectionId: string; eleme
       )}
 
       <div>
-        <h4 className="mb-2 text-xs font-medium uppercase tracking-wide text-ink/40">Konum & Boyut</h4>
+        <h4 className="mb-2 text-xs font-medium uppercase tracking-wide text-ink/40">Mövqe & Ölçü</h4>
         <div className="grid grid-cols-2 gap-2">
           <NumberField label="X" value={element.position.x} onChange={(x) => update({ position: { x } })} />
           <NumberField label="Y" value={element.position.y} onChange={(y) => update({ position: { y } })} />
           <NumberField
-            label="Genişlik"
+            label="En"
             value={element.position.width}
             onChange={(width) => update({ position: { width } })}
           />
           <NumberField
-            label="Yükseklik"
+            label="Hündürlük"
             value={element.position.height}
             onChange={(height) => update({ position: { height } })}
           />
           <NumberField
-            label="Döndürme"
+            label="Fırlatma"
             value={element.position.rotate}
             onChange={(rotate) => update({ position: { rotate } })}
           />
@@ -90,14 +90,14 @@ export function ElementEditor({ sectionId, element }: { sectionId: string; eleme
             onClick={() => bringToFront(sectionId, element.id)}
             className="flex flex-1 items-center justify-center gap-1.5 rounded-md border border-ink/15 py-1.5 text-xs hover:bg-ink/5"
           >
-            <ArrowUpToLine size={13} /> Öne Al
+            <ArrowUpToLine size={13} /> Önə Çıxar
           </button>
           <button
             type="button"
             onClick={() => sendToBack(sectionId, element.id)}
             className="flex flex-1 items-center justify-center gap-1.5 rounded-md border border-ink/15 py-1.5 text-xs hover:bg-ink/5"
           >
-            <ArrowDownToLine size={13} /> Arkaya Gönder
+            <ArrowDownToLine size={13} /> Arxaya Göndər
           </button>
         </div>
         <label className="mt-2 flex items-center gap-2 text-xs text-ink/60">
@@ -106,12 +106,12 @@ export function ElementEditor({ sectionId, element }: { sectionId: string; eleme
             checked={element.hideOnMobile}
             onChange={(e) => update({ hideOnMobile: e.target.checked })}
           />
-          Mobilde gizle
+          Mobildə gizlət
         </label>
       </div>
 
       <div>
-        <h4 className="mb-2 text-xs font-medium uppercase tracking-wide text-ink/40">Veri Bağlama</h4>
+        <h4 className="mb-2 text-xs font-medium uppercase tracking-wide text-ink/40">Məlumat Bağlama</h4>
         <select
           className={inputClass}
           value={element.boundTo ?? ""}
@@ -126,14 +126,14 @@ export function ElementEditor({ sectionId, element }: { sectionId: string; eleme
       </div>
 
       <div>
-        <h4 className="mb-2 text-xs font-medium uppercase tracking-wide text-ink/40">Müşteri İzinleri</h4>
+        <h4 className="mb-2 text-xs font-medium uppercase tracking-wide text-ink/40">Müştəri İcazələri</h4>
         <label className="mb-1.5 flex items-center gap-2 text-xs text-ink/60">
           <input
             type="checkbox"
             checked={element.customerPermissions.canEditColor ?? false}
             onChange={(e) => update({ customerPermissions: { canEditColor: e.target.checked } })}
           />
-          Rengi değiştirebilsin
+          Rəngi dəyişdirə bilsin
         </label>
         <label className="flex items-center gap-2 text-xs text-ink/60">
           <input
@@ -141,7 +141,7 @@ export function ElementEditor({ sectionId, element }: { sectionId: string; eleme
             checked={element.customerPermissions.canEditFont ?? false}
             onChange={(e) => update({ customerPermissions: { canEditFont: e.target.checked } })}
           />
-          Fontu değiştirebilsin
+          Şrifti dəyişdirə bilsin
         </label>
       </div>
 
@@ -175,7 +175,7 @@ export function ElementEditor({ sectionId, element }: { sectionId: string; eleme
           />
         )}
         {element.type === "spacer" && (
-          <p className="text-xs text-ink/40">Boşluk elemanının ek bir stil ayarı yoktur.</p>
+          <p className="text-xs text-ink/40">Boşluq elementinin əlavə stil ayarı yoxdur.</p>
         )}
       </div>
     </div>

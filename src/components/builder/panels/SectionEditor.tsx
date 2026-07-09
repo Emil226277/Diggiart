@@ -8,8 +8,8 @@ const inputClass =
   "w-full rounded-md border border-ink/15 px-2.5 py-1.5 text-sm outline-none focus:border-brand-500";
 
 const BACKGROUND_TYPE_LABELS: Record<"color" | "image" | "video", string> = {
-  color: "Renk",
-  image: "Görsel",
+  color: "Rəng",
+  image: "Şəkil",
   video: "Video",
 };
 
@@ -19,8 +19,8 @@ export function SectionEditor({ section }: { section: Section }) {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="mb-3 text-sm font-semibold text-ink">Bölüm Ayarları</h3>
-        <label className="mb-1 block text-xs text-ink/50">Yükseklik (CSS: 100vh, 600px, auto...)</label>
+        <h3 className="mb-3 text-sm font-semibold text-ink">Bölmə Ayarları</h3>
+        <label className="mb-1 block text-xs text-ink/50">Hündürlük (CSS: 100vh, 600px, auto...)</label>
         <input
           value={section.height}
           onChange={(e) => updateSection(section.id, { height: e.target.value })}
@@ -29,7 +29,7 @@ export function SectionEditor({ section }: { section: Section }) {
       </div>
 
       <div>
-        <h4 className="mb-2 text-xs font-medium uppercase tracking-wide text-ink/40">Arka Plan</h4>
+        <h4 className="mb-2 text-xs font-medium uppercase tracking-wide text-ink/40">Arxa Fon</h4>
         <div className="mb-3 flex gap-1.5">
           {(Object.keys(BACKGROUND_TYPE_LABELS) as Array<"color" | "image" | "video">).map((type) => (
             <button

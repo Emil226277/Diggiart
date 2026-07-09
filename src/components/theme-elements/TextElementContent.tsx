@@ -2,7 +2,7 @@ import type { ThemeElement } from "@/lib/builder-schema";
 import { resolveBoundValue, type BoundData } from "@/lib/demo-bound-data";
 
 export function TextElementContent({ element, data }: { element: ThemeElement; data: BoundData }) {
-  const value = resolveBoundValue(element.boundTo, element.content || "Metin", data);
+  const value = resolveBoundValue(element.boundTo, element.content || "Mətn", data);
   const style = element.style;
 
   return (

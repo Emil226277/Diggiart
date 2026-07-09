@@ -43,7 +43,7 @@ export async function generateMetadata({
   if (!invitation) return {};
 
   return {
-    title: `${invitation.brideName} & ${invitation.groomName} — Düğün Davetiyesi`,
+    title: `${invitation.brideName} & ${invitation.groomName} — Toy Dəvətnaməsi`,
     description: invitation.storyText ?? undefined,
   };
 }
@@ -79,7 +79,7 @@ export default async function InvitePage({ params }: { params: { slug: string } 
 
       <div className="bg-cream px-6 pb-12 text-center">
         <AddToCalendarButton
-          title={`${invitation.brideName} & ${invitation.groomName} — Düğün`}
+          title={`${invitation.brideName} & ${invitation.groomName} — Toy`}
           description={invitation.storyText ?? undefined}
           location={invitation.venueAddress ?? undefined}
           startDate={invitation.weddingDate}

@@ -30,7 +30,7 @@ import {
 
 const ICON_CATEGORIES: Array<{ label: string; icons: Array<[string, LucideIcon]> }> = [
   {
-    label: "Aşk & Düğün",
+    label: "Sevgi & Toy",
     icons: [
       ["Heart", Heart],
       ["HeartHandshake", HeartHandshake],
@@ -41,7 +41,7 @@ const ICON_CATEGORIES: Array<{ label: string; icons: Array<[string, LucideIcon]>
     ],
   },
   {
-    label: "Doğa",
+    label: "Təbiət",
     icons: [
       ["Flower", Flower],
       ["Flower2", Flower2],
@@ -52,7 +52,7 @@ const ICON_CATEGORIES: Array<{ label: string; icons: Array<[string, LucideIcon]>
     ],
   },
   {
-    label: "Etkinlik",
+    label: "Tədbir",
     icons: [
       ["Calendar", Calendar],
       ["CalendarHeart", CalendarHeart],
@@ -63,7 +63,7 @@ const ICON_CATEGORIES: Array<{ label: string; icons: Array<[string, LucideIcon]>
     ],
   },
   {
-    label: "Diğer",
+    label: "Digər",
     icons: [
       ["Mail", Mail],
       ["Phone", Phone],

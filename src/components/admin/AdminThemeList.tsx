@@ -13,9 +13,9 @@ interface AdminTheme {
 }
 
 const statusLabel: Record<string, string> = {
-  draft: "Taslak",
-  published: "Yayında",
-  archived: "Arşivlendi",
+  draft: "Qaralama",
+  published: "Dərc olunub",
+  archived: "Arxivləndi",
 };
 
 export function AdminThemeList({ initialThemes }: { initialThemes: AdminTheme[] }) {
@@ -63,7 +63,7 @@ export function AdminThemeList({ initialThemes }: { initialThemes: AdminTheme[] 
         <input
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
-          placeholder="Yeni tema adı (ör. Klasik Zarafet)"
+          placeholder="Yeni tema adı (məs. Klassik Zəriflik)"
           className="flex-1 rounded-lg border border-ink/15 px-4 py-2.5 outline-none focus:border-brand-500"
         />
         <button
@@ -71,7 +71,7 @@ export function AdminThemeList({ initialThemes }: { initialThemes: AdminTheme[] 
           disabled={creating}
           className="rounded-full bg-brand-500 px-6 py-2.5 text-sm font-medium text-white hover:bg-brand-600 disabled:opacity-60"
         >
-          {creating ? "Oluşturuluyor..." : "+ Yeni Tema"}
+          {creating ? "Yaradılır..." : "+ Yeni Tema"}
         </button>
       </form>
 
@@ -97,7 +97,7 @@ export function AdminThemeList({ initialThemes }: { initialThemes: AdminTheme[] 
                 href={`/admin/themes/${theme.id}/edit`}
                 className="rounded-full bg-brand-500 px-4 py-2 text-sm text-white hover:bg-brand-600"
               >
-                Düzenle
+                Redaktə Et
               </Link>
               <button
                 type="button"
@@ -105,7 +105,7 @@ export function AdminThemeList({ initialThemes }: { initialThemes: AdminTheme[] 
                 disabled={theme.status === "archived"}
                 className="rounded-full border border-ink/15 px-4 py-2 text-sm hover:bg-ink/5 disabled:opacity-50"
               >
-                {theme.status === "published" ? "Taslağa Al" : "Yayınla"}
+                {theme.status === "published" ? "Qaralamaya Al" : "Dərc Et"}
               </button>
             </div>
           </div>

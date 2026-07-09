@@ -10,7 +10,7 @@ export function TimelineWidget({ items }: { items: TimelineItem[] }) {
 
   return (
     <section className="bg-white px-6 py-16">
-      <h2 className="mb-10 text-center font-serif text-2xl text-ink">Program</h2>
+      <h2 className="mb-10 text-center font-serif text-2xl text-ink">Proqram</h2>
       <ol className="mx-auto max-w-xl space-y-8 border-l border-ink/15 pl-6">
         {items.map((item) => (
           <li key={item.id} className="relative">

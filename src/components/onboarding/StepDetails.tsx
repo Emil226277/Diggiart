@@ -78,43 +78,43 @@ export function StepDetails() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-10">
-      <h2 className="font-serif text-2xl text-ink">Bilgilerini Gir</h2>
+      <h2 className="font-serif text-2xl text-ink">Məlumatlarını Daxil Et</h2>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Gelin Adı" error={errors.brideName?.message}>
+        <Field label="Gəlinin Adı" error={errors.brideName?.message}>
           <input className={inputClass} {...register("brideName")} />
         </Field>
-        <Field label="Damat Adı" error={errors.groomName?.message}>
+        <Field label="Bəyin Adı" error={errors.groomName?.message}>
           <input className={inputClass} {...register("groomName")} />
         </Field>
-        <Field label="Düğün Tarihi" error={errors.weddingDate?.message}>
+        <Field label="Toy Tarixi" error={errors.weddingDate?.message}>
           <input type="datetime-local" className={inputClass} {...register("weddingDate")} />
         </Field>
         <Field label="Dil">
           <select className={inputClass} {...register("language")}>
-            <option value="tr">Türkçe</option>
+            <option value="az">Azərbaycan</option>
             <option value="en">English</option>
           </select>
         </Field>
-        <Field label="Mekan Adı">
+        <Field label="Məkan Adı">
           <input className={inputClass} {...register("venueName")} />
         </Field>
-        <Field label="Mekan Adresi">
+        <Field label="Məkan Ünvanı">
           <input className={inputClass} {...register("venueAddress")} />
         </Field>
       </div>
 
-      <Field label="Hikayeniz">
+      <Field label="Hekayəniz">
         <textarea rows={4} className={inputClass} {...register("storyText")} />
       </Field>
 
       <div>
-        <h3 className="mb-2 font-medium text-ink">Fotoğraflar</h3>
+        <h3 className="mb-2 font-medium text-ink">Fotolar</h3>
         <PhotoUploader />
       </div>
 
       <div>
-        <h3 className="mb-2 font-medium text-ink">Müzik</h3>
+        <h3 className="mb-2 font-medium text-ink">Musiqi</h3>
         <MusicUploader />
       </div>
 
@@ -122,9 +122,9 @@ export function StepDetails() {
 
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <h3 className="font-medium text-ink">Program (Timeline)</h3>
+          <h3 className="font-medium text-ink">Proqram (Timeline)</h3>
           <button type="button" onClick={addTimelineItem} className="text-sm text-brand-600">
-            + Ekle
+            + Əlavə et
           </button>
         </div>
         <div className="space-y-3">
@@ -137,13 +137,13 @@ export function StepDetails() {
                 onChange={(e) => updateTimelineItem(index, { time: e.target.value })}
               />
               <input
-                placeholder="Başlık"
+                placeholder="Başlıq"
                 className={inputClass}
                 value={item.title}
                 onChange={(e) => updateTimelineItem(index, { title: e.target.value })}
               />
               <input
-                placeholder="Açıklama (opsiyonel)"
+                placeholder="Açıqlama (istəyə bağlı)"
                 className={inputClass}
                 value={item.description ?? ""}
                 onChange={(e) => updateTimelineItem(index, { description: e.target.value })}
@@ -162,22 +162,22 @@ export function StepDetails() {
 
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <h3 className="font-medium text-ink">Menü</h3>
+          <h3 className="font-medium text-ink">Menyu</h3>
           <button type="button" onClick={addMenuItem} className="text-sm text-brand-600">
-            + Ekle
+            + Əlavə et
           </button>
         </div>
         <div className="space-y-3">
           {menuItems.map((item, index) => (
             <div key={index} className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto]">
               <input
-                placeholder="Kategori (ör. Ana Yemek)"
+                placeholder="Kateqoriya (məs. Əsas yemək)"
                 className={inputClass}
                 value={item.category}
                 onChange={(e) => updateMenuItem(index, { category: e.target.value })}
               />
               <input
-                placeholder="Ürün adı"
+                placeholder="Məhsulun adı"
                 className={inputClass}
                 value={item.name}
                 onChange={(e) => updateMenuItem(index, { name: e.target.value })}
@@ -197,11 +197,11 @@ export function StepDetails() {
       <div>
         <label className="flex items-center gap-2 text-sm font-medium text-ink">
           <input type="checkbox" {...register("giftEnabled")} />
-          Hediye / IBAN bilgisi göster
+          Hədiyyə / IBAN məlumatını göstər
         </label>
         {giftEnabledValue && (
           <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <Field label="Hesap Sahibi">
+            <Field label="Hesab Sahibi">
               <input className={inputClass} {...register("giftAccountHolder")} />
             </Field>
             <Field label="IBAN">
@@ -219,7 +219,7 @@ export function StepDetails() {
           type="submit"
           className="rounded-full bg-brand-500 px-8 py-3 font-medium text-white transition hover:bg-brand-600"
         >
-          Devam Et
+          Davam Et
         </button>
       </div>
     </form>

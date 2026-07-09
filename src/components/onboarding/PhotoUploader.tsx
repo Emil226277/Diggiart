@@ -71,7 +71,7 @@ export function PhotoUploader() {
         addPhoto({ storageKey, url: publicUrl });
       }
     } catch {
-      setError("Yükleme sırasında bir hata oluştu, tekrar deneyin.");
+      setError("Yükləmə zamanı xəta baş verdi, yenidən cəhd edin.");
     } finally {
       setUploading(false);
     }
@@ -94,7 +94,7 @@ export function PhotoUploader() {
         onChange={(e) => handleFiles(e.target.files)}
         disabled={uploading}
       />
-      {uploading && <p className="mt-2 text-sm text-ink/50">Yükleniyor...</p>}
+      {uploading && <p className="mt-2 text-sm text-ink/50">Yüklənir...</p>}
       {error && <p className="mt-2 text-sm text-brand-600">{error}</p>}
 
       {photos.length > 0 && (

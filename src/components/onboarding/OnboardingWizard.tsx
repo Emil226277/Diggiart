@@ -7,7 +7,7 @@ import { StepDetails } from "./StepDetails";
 import { StepPreview } from "./StepPreview";
 import { StepPayment } from "./StepPayment";
 
-const STEP_LABELS = ["Tema", "Bilgiler", "Önizle", "Ödeme"];
+const STEP_LABELS = ["Tema", "Məlumatlar", "Önbaxış", "Ödəniş"];
 
 export function OnboardingWizard({
   themes,

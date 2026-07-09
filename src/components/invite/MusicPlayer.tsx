@@ -25,7 +25,7 @@ export function MusicPlayer({ url }: { url: string }) {
       <button
         type="button"
         onClick={toggle}
-        aria-label={playing ? "Müziği duraklat" : "Müziği çal"}
+        aria-label={playing ? "Musiqini dayandır" : "Musiqini çal"}
         className="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-cream shadow-lg transition hover:scale-105"
       >
         {playing ? <Pause size={18} /> : <Music size={18} />}

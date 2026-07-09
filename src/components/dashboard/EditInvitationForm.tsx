@@ -32,7 +32,7 @@ interface InvitationValues {
   venueName: string;
   venueAddress: string;
   storyText: string;
-  language: "tr" | "en";
+  language: "az" | "en";
   musicUrl: string;
   giftEnabled: boolean;
   giftIban: string;
@@ -79,7 +79,7 @@ export function EditInvitationForm({
         patch({ photos: [...values.photos, { id: photo.id, url: photo.url }] });
       }
     } catch {
-      setError("Fotoğraf yüklenemedi");
+      setError("Foto yüklənə bilmədi");
     } finally {
       setUploadingPhoto(false);
     }
@@ -97,7 +97,7 @@ export function EditInvitationForm({
       const { publicUrl } = await uploadFileToR2(file, values.id);
       patch({ musicUrl: publicUrl });
     } catch {
-      setError("Müzik yüklenemedi");
+      setError("Musiqi yüklənə bilmədi");
     } finally {
       setUploadingMusic(false);
     }
@@ -153,7 +153,7 @@ export function EditInvitationForm({
       router.push(`/dashboard/${values.id}`);
       router.refresh();
     } catch {
-      setError("Kaydedilirken bir hata oluştu");
+      setError("Yadda saxlanılarkən xəta baş verdi");
       setSaving(false);
     }
   }
@@ -164,7 +164,7 @@ export function EditInvitationForm({
     <form onSubmit={handleSave} className="space-y-10">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-sm text-ink/70">Gelin Adı</label>
+          <label className="mb-1 block text-sm text-ink/70">Gəlinin Adı</label>
           <input
             className={inputClass}
             value={values.brideName}
@@ -172,7 +172,7 @@ export function EditInvitationForm({
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm text-ink/70">Damat Adı</label>
+          <label className="mb-1 block text-sm text-ink/70">Bəyin Adı</label>
           <input
             className={inputClass}
             value={values.groomName}
@@ -180,7 +180,7 @@ export function EditInvitationForm({
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm text-ink/70">Düğün Tarihi</label>
+          <label className="mb-1 block text-sm text-ink/70">Toy Tarixi</label>
           <input
             type="datetime-local"
             className={inputClass}
@@ -193,14 +193,14 @@ export function EditInvitationForm({
           <select
             className={inputClass}
             value={values.language}
-            onChange={(e) => patch({ language: e.target.value as "tr" | "en" })}
+            onChange={(e) => patch({ language: e.target.value as "az" | "en" })}
           >
-            <option value="tr">Türkçe</option>
+            <option value="az">Azərbaycan</option>
             <option value="en">English</option>
           </select>
         </div>
         <div>
-          <label className="mb-1 block text-sm text-ink/70">Mekan Adı</label>
+          <label className="mb-1 block text-sm text-ink/70">Məkan Adı</label>
           <input
             className={inputClass}
             value={values.venueName}
@@ -208,7 +208,7 @@ export function EditInvitationForm({
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm text-ink/70">Mekan Adresi</label>
+          <label className="mb-1 block text-sm text-ink/70">Məkan Ünvanı</label>
           <input
             className={inputClass}
             value={values.venueAddress}
@@ -218,7 +218,7 @@ export function EditInvitationForm({
       </div>
 
       <div>
-        <label className="mb-1 block text-sm text-ink/70">Hikayeniz</label>
+        <label className="mb-1 block text-sm text-ink/70">Hekayəniz</label>
         <textarea
           rows={4}
           className={inputClass}
@@ -228,7 +228,7 @@ export function EditInvitationForm({
       </div>
 
       <div>
-        <h3 className="mb-2 font-medium text-ink">Fotoğraflar</h3>
+        <h3 className="mb-2 font-medium text-ink">Fotolar</h3>
         <input
           type="file"
           accept="image/*"
@@ -236,7 +236,7 @@ export function EditInvitationForm({
           onChange={(e) => handlePhotoUpload(e.target.files)}
           disabled={uploadingPhoto}
         />
-        {uploadingPhoto && <p className="mt-2 text-sm text-ink/50">Yükleniyor...</p>}
+        {uploadingPhoto && <p className="mt-2 text-sm text-ink/50">Yüklənir...</p>}
         {values.photos.length > 0 && (
           <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
             {values.photos.map((photo) => (
@@ -257,7 +257,7 @@ export function EditInvitationForm({
       </div>
 
       <div>
-        <h3 className="mb-2 font-medium text-ink">Müzik</h3>
+        <h3 className="mb-2 font-medium text-ink">Musiqi</h3>
         {values.musicUrl ? (
           <div className="flex items-center gap-3 rounded-lg border border-ink/10 p-3">
             <audio controls src={values.musicUrl} className="h-9 flex-1" />
@@ -281,7 +281,7 @@ export function EditInvitationForm({
 
       {customizable.length > 0 && (
         <div>
-          <h3 className="mb-3 font-medium text-ink">Renk ve Font Özelleştirme</h3>
+          <h3 className="mb-3 font-medium text-ink">Rəng və Şrift Fərdiləşdirmə</h3>
           <div className="space-y-3">
             {customizable.map((item) => {
               const current = values.customStyles[item.elementId] ?? {};
@@ -293,7 +293,7 @@ export function EditInvitationForm({
                   <span className="min-w-[140px] flex-1 text-sm text-ink/70">{item.label}</span>
                   {item.canEditColor && (
                     <label className="flex items-center gap-2 text-xs text-ink/50">
-                      Renk
+                      Rəng
                       <input
                         type="color"
                         value={current.color ?? item.defaultColor ?? "#2b2320"}
@@ -304,7 +304,7 @@ export function EditInvitationForm({
                   )}
                   {item.canEditFont && (
                     <label className="flex items-center gap-2 text-xs text-ink/50">
-                      Font
+                      Şrift
                       <select
                         value={current.fontFamily ?? item.defaultFont ?? AVAILABLE_FONTS[0]}
                         onChange={(e) => setCustomStyle(item.elementId, { fontFamily: e.target.value })}
@@ -327,13 +327,13 @@ export function EditInvitationForm({
 
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <h3 className="font-medium text-ink">Program (Timeline)</h3>
+          <h3 className="font-medium text-ink">Proqram (Timeline)</h3>
           <button
             type="button"
             onClick={() => patch({ timelineItems: [...values.timelineItems, { time: "", title: "", description: "" }] })}
             className="text-sm text-brand-600"
           >
-            + Ekle
+            + Əlavə et
           </button>
         </div>
         <div className="space-y-3">
@@ -346,13 +346,13 @@ export function EditInvitationForm({
                 onChange={(e) => updateTimelineItem(index, { time: e.target.value })}
               />
               <input
-                placeholder="Başlık"
+                placeholder="Başlıq"
                 className={inputClass}
                 value={item.title}
                 onChange={(e) => updateTimelineItem(index, { title: e.target.value })}
               />
               <input
-                placeholder="Açıklama (opsiyonel)"
+                placeholder="Açıqlama (istəyə bağlı)"
                 className={inputClass}
                 value={item.description}
                 onChange={(e) => updateTimelineItem(index, { description: e.target.value })}
@@ -373,26 +373,26 @@ export function EditInvitationForm({
 
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <h3 className="font-medium text-ink">Menü</h3>
+          <h3 className="font-medium text-ink">Menyu</h3>
           <button
             type="button"
             onClick={() => patch({ menuItems: [...values.menuItems, { category: "", name: "" }] })}
             className="text-sm text-brand-600"
           >
-            + Ekle
+            + Əlavə et
           </button>
         </div>
         <div className="space-y-3">
           {values.menuItems.map((item, index) => (
             <div key={index} className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto]">
               <input
-                placeholder="Kategori"
+                placeholder="Kateqoriya"
                 className={inputClass}
                 value={item.category}
                 onChange={(e) => updateMenuItem(index, { category: e.target.value })}
               />
               <input
-                placeholder="Ürün adı"
+                placeholder="Məhsulun adı"
                 className={inputClass}
                 value={item.name}
                 onChange={(e) => updateMenuItem(index, { name: e.target.value })}
@@ -416,12 +416,12 @@ export function EditInvitationForm({
             checked={values.giftEnabled}
             onChange={(e) => patch({ giftEnabled: e.target.checked })}
           />
-          Hediye / IBAN bilgisi göster
+          Hədiyyə / IBAN məlumatını göstər
         </label>
         {values.giftEnabled && (
           <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 block text-sm text-ink/70">Hesap Sahibi</label>
+              <label className="mb-1 block text-sm text-ink/70">Hesab Sahibi</label>
               <input
                 className={inputClass}
                 value={values.giftAccountHolder}
@@ -448,7 +448,7 @@ export function EditInvitationForm({
           disabled={saving}
           className="rounded-full bg-brand-500 px-8 py-3 font-medium text-white transition hover:bg-brand-600 disabled:opacity-60"
         >
-          {saving ? "Kaydediliyor..." : "Kaydet"}
+          {saving ? "Yadda saxlanılır..." : "Yadda Saxla"}
         </button>
       </div>
     </form>

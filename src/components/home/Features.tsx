@@ -1,19 +1,19 @@
 const features = [
   {
-    title: "Kişiselleştirilmiş Tasarım",
-    description: "Renk ve font seçenekleriyle temanızı kendinize özel hale getirin.",
+    title: "Fərdiləşdirilmiş Dizayn",
+    description: "Rəng və şrift seçimləri ilə temanızı özünüzə xas edin.",
   },
   {
-    title: "Fotoğraf & Video",
-    description: "Hikayenizi anlatan fotoğraflarınızı ve müziğinizi ekleyin.",
+    title: "Foto & Video",
+    description: "Hekayənizi anladan fotolarınızı və musiqinizi əlavə edin.",
   },
   {
-    title: "RSVP Takibi",
-    description: "Davetlilerinizin katılım durumunu tek panelden yönetin.",
+    title: "RSVP İzləmə",
+    description: "Qonaqlarınızın iştirak vəziyyətini tək paneldən idarə edin.",
   },
   {
-    title: "Anında Yayın",
-    description: "Ödeme sonrası davetiyeniz saniyeler içinde yayında.",
+    title: "Anında Dərc",
+    description: "Ödənişdən sonra dəvətnaməniz saniyələr içində dərc olunur.",
   },
 ];
 
@@ -21,7 +21,7 @@ export function Features() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-24">
       <div className="mb-14 text-center">
-        <h2 className="font-serif text-3xl text-ink sm:text-4xl">Neler dahil</h2>
+        <h2 className="font-serif text-3xl text-ink sm:text-4xl">Nələr daxildir</h2>
       </div>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {features.map((feature) => (

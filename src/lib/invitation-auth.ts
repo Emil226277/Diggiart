@@ -3,8 +3,8 @@ import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 /**
- * Oturumu ve davetiyenin oturum sahibine ait olduğunu doğrular.
- * Bulunamazsa veya sahip değilse null döner.
+ * Sessiyanı və dəvətnamənin sessiya sahibinə aid olduğunu doğrulayır.
+ * Tapılmazsa və ya sahibi deyilsə null qaytarır.
  */
 export async function requireOwnedInvitation(invitationId: string) {
   const session = await getServerSession(authOptions);

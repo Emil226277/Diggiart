@@ -39,7 +39,7 @@ interface DetailFields {
   venueName: string;
   venueAddress: string;
   storyText: string;
-  language: "tr" | "en";
+  language: "az" | "en";
   musicUrl: string;
   giftEnabled: boolean;
   giftIban: string;
@@ -96,7 +96,7 @@ const initialDetailFields: DetailFields = {
   venueName: "",
   venueAddress: "",
   storyText: "",
-  language: "tr",
+  language: "az",
   musicUrl: "",
   giftEnabled: false,
   giftIban: "",

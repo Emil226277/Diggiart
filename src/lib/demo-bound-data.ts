@@ -1,5 +1,5 @@
-// Builder canvas'ında ve "örnek veriyle önizle" sekmesinde boundTo alanlarını
-// doldurmak için kullanılan sabit demo veri seti.
+// Builder canvas'ında və "nümunə məlumatla önbax" sekməsində boundTo sahələrini
+// doldurmaq üçün istifadə olunan sabit demo verilər dəsti.
 
 export interface BoundData {
   brideName?: string;
@@ -23,13 +23,13 @@ export function getDemoBoundData(): BoundData {
   );
 
   return {
-    brideName: "Ayşe",
-    groomName: "Mehmet",
-    weddingDate: "20 Eylül 2026, 18:00",
-    venueName: "Bahçe Davet Salonu",
-    venueAddress: "Sarıyer, İstanbul",
+    brideName: "Aygün",
+    groomName: "Kamran",
+    weddingDate: "20 Sentyabr 2026, 18:00",
+    venueName: "Bağ Toy Salonu",
+    venueAddress: "Nərimanov, Bakı",
     storyText:
-      "2019 yılında bir arkadaş buluşmasında tanıştık ve o günden beri ayrılmadık. Sizi de bu özel günümüzde aramızda görmek isteriz.",
+      "2019-cu ildə bir dost görüşündə tanış olduq və o gündən bəri ayrılmadıq. Sizi də bu xüsusi günümüzdə aramızda görmək istərdik.",
     ...photos,
   };
 }
