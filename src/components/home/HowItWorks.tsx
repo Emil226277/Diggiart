@@ -1,20 +1,20 @@
 const steps = [
   {
     number: "01",
-    title: "Temanı seç",
-    description: "Beğendiğiniz davetiye temasını galeriden seçin.",
+    title: "Temanı seçin",
+    description: "Bəyəndiyiniz dəvətnamə temasını qalereyadan seçin.",
   },
   {
     number: "02",
-    title: "Bilgilerini gir",
+    title: "Məlumatlarını daxil et",
     description:
-      "İsimlerinizi, tarihi, mekanı, fotoğraflarınızı ve programınızı ekleyin.",
+      "Adlarınızı, tarixi, məkanı, fotolarınızı və proqramınızı əlavə edin.",
   },
   {
     number: "03",
-    title: "Yayınla ve paylaş",
+    title: "Dərc et və paylaş",
     description:
-      "Tek seferlik ödemeyi tamamlayın, davetiye linkinizi davetlilerinizle paylaşın.",
+      "Tək dəfəlik ödənişi tamamlayın, dəvətnamə linkinizi qonaqlarınızla paylaşın.",
   },
 ];
 
@@ -23,7 +23,7 @@ export function HowItWorks() {
     <section id="how-it-works" className="bg-white py-24">
       <div className="mx-auto max-w-5xl px-6">
         <div className="mb-14 text-center">
-          <h2 className="font-serif text-3xl text-ink sm:text-4xl">Nasıl çalışır</h2>
+          <h2 className="font-serif text-3xl text-ink sm:text-4xl">Necə işləyir</h2>
         </div>
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-3">
           {steps.map((step) => (

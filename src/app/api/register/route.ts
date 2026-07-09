@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 
 const registerSchema = z.object({
   email: z.string().email(),
-  password: z.string().min(8, "Parola en az 8 karakter olmalı"),
+  password: z.string().min(8, "Şifrə ən azı 8 simvol olmalıdır"),
   name: z.string().min(1).optional(),
 });
 
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
 
   if (!parsed.success) {
     return NextResponse.json(
-      { error: parsed.error.issues[0]?.message ?? "Geçersiz form" },
+      { error: parsed.error.issues[0]?.message ?? "Yanlış forma" },
       { status: 400 },
     );
   }
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   const existing = await prisma.user.findUnique({ where: { email: normalizedEmail } });
   if (existing) {
     return NextResponse.json(
-      { error: "Bu e-posta adresi zaten kayıtlı" },
+      { error: "Bu e-poçt ünvanı artıq qeydiyyatdan keçib" },
       { status: 409 },
     );
   }

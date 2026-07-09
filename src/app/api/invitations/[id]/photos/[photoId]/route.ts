@@ -8,7 +8,7 @@ export async function DELETE(
 ) {
   const { invitation } = await requireOwnedInvitation(params.id);
   if (!invitation) {
-    return NextResponse.json({ error: "Bulunamadı" }, { status: 404 });
+    return NextResponse.json({ error: "Tapılmadı" }, { status: 404 });
   }
 
   await prisma.photo.deleteMany({

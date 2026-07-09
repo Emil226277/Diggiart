@@ -1,237 +1,134 @@
 "use client";
 
-import { useState } from "react";
-import type { ThemeCustomizationOptions } from "@/types/theme";
-import { uploadFileToR2 } from "@/lib/upload-client";
-import type { DraftInvitation, DraftMenuItem, DraftPhoto, DraftTimelineItem } from "./types";
-
-function Field({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <label className="mb-1 block text-sm text-ink/70">{label}</label>
-      {children}
-    </div>
-  );
-}
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useOnboardingStore } from "@/lib/onboarding-store";
+import type { BuilderThemeSchema } from "@/lib/builder-schema";
+import { detailsFormSchema, type DetailsFormValues } from "./details-schema";
+import { PhotoUploader } from "./PhotoUploader";
+import { MusicUploader } from "./MusicUploader";
+import { CustomizationPanel } from "./CustomizationPanel";
 
 const inputClass =
   "w-full rounded-lg border border-ink/15 px-4 py-2.5 outline-none focus:border-brand-500";
 
-export function StepDetails({
-  draft,
-  onChange,
-  customization,
-}: {
-  draft: DraftInvitation;
-  onChange: (patch: Partial<DraftInvitation>) => void;
-  customization: ThemeCustomizationOptions | undefined;
-}) {
-  const [uploading, setUploading] = useState(false);
-  const [uploadError, setUploadError] = useState<string | null>(null);
+function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
+  return (
+    <div>
+      <label className="mb-1 block text-sm text-ink/70">{label}</label>
+      {children}
+      {error && <p className="mt-1 text-xs text-blush-600">{error}</p>}
+    </div>
+  );
+}
 
-  async function handlePhotoUpload(files: FileList | null) {
-    if (!files || files.length === 0) return;
-    setUploading(true);
-    setUploadError(null);
+export function StepDetails() {
+  const theme = useOnboardingStore((s) => s.theme);
+  const setStep = useOnboardingStore((s) => s.setStep);
+  const updateDetails = useOnboardingStore((s) => s.updateDetails);
 
-    try {
-      for (const file of Array.from(files)) {
-        const { storageKey, publicUrl } = await uploadFileToR2(file, draft.id);
-        const res = await fetch(`/api/invitations/${draft.id}/photos`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ storageKey }),
-        });
-        const photo = await res.json();
-        onChange({
-          photos: [...draft.photos, { id: photo.id, storageKey, url: publicUrl } as DraftPhoto],
-        });
-      }
-    } catch {
-      setUploadError("Yükleme sırasında bir hata oluştu, tekrar deneyin.");
-    } finally {
-      setUploading(false);
-    }
-  }
+  const brideName = useOnboardingStore((s) => s.brideName);
+  const groomName = useOnboardingStore((s) => s.groomName);
+  const weddingDate = useOnboardingStore((s) => s.weddingDate);
+  const venueName = useOnboardingStore((s) => s.venueName);
+  const venueAddress = useOnboardingStore((s) => s.venueAddress);
+  const storyText = useOnboardingStore((s) => s.storyText);
+  const language = useOnboardingStore((s) => s.language);
+  const giftEnabled = useOnboardingStore((s) => s.giftEnabled);
+  const giftIban = useOnboardingStore((s) => s.giftIban);
+  const giftAccountHolder = useOnboardingStore((s) => s.giftAccountHolder);
 
-  async function removePhoto(photo: DraftPhoto) {
-    await fetch(`/api/invitations/${draft.id}/photos/${photo.id}`, { method: "DELETE" });
-    onChange({ photos: draft.photos.filter((p) => p.id !== photo.id) });
-  }
+  const timelineItems = useOnboardingStore((s) => s.timelineItems);
+  const addTimelineItem = useOnboardingStore((s) => s.addTimelineItem);
+  const updateTimelineItem = useOnboardingStore((s) => s.updateTimelineItem);
+  const removeTimelineItem = useOnboardingStore((s) => s.removeTimelineItem);
 
-  function updateTimelineItem(index: number, patch: Partial<DraftTimelineItem>) {
-    const items = [...draft.timelineItems];
-    items[index] = { ...items[index], ...patch };
-    onChange({ timelineItems: items });
-  }
+  const menuItems = useOnboardingStore((s) => s.menuItems);
+  const addMenuItem = useOnboardingStore((s) => s.addMenuItem);
+  const updateMenuItem = useOnboardingStore((s) => s.updateMenuItem);
+  const removeMenuItem = useOnboardingStore((s) => s.removeMenuItem);
 
-  function addTimelineItem() {
-    onChange({ timelineItems: [...draft.timelineItems, { time: "", title: "" }] });
-  }
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm<DetailsFormValues>({
+    resolver: zodResolver(detailsFormSchema),
+    defaultValues: {
+      brideName,
+      groomName,
+      weddingDate,
+      venueName,
+      venueAddress,
+      storyText,
+      language,
+      giftEnabled,
+      giftIban,
+      giftAccountHolder,
+    },
+  });
 
-  function removeTimelineItem(index: number) {
-    onChange({ timelineItems: draft.timelineItems.filter((_, i) => i !== index) });
-  }
+  const giftEnabledValue = watch("giftEnabled");
 
-  function updateMenuItem(index: number, patch: Partial<DraftMenuItem>) {
-    const items = [...draft.menuItems];
-    items[index] = { ...items[index], ...patch };
-    onChange({ menuItems: items });
-  }
-
-  function addMenuItem() {
-    onChange({ menuItems: [...draft.menuItems, { category: "", name: "" }] });
-  }
-
-  function removeMenuItem(index: number) {
-    onChange({ menuItems: draft.menuItems.filter((_, i) => i !== index) });
+  function onSubmit(data: DetailsFormValues) {
+    updateDetails(data);
+    setStep(3);
   }
 
   return (
-    <div className="space-y-10">
-      <h2 className="font-serif text-2xl text-ink">2. Bilgilerini Gir</h2>
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-10">
+      <h2 className="font-serif text-2xl text-ink">Məlumatlarını Daxil Et</h2>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Field label="Gelin Adı">
-          <input
-            className={inputClass}
-            value={draft.brideName}
-            onChange={(e) => onChange({ brideName: e.target.value })}
-          />
+        <Field label="Gəlinin Adı" error={errors.brideName?.message}>
+          <input className={inputClass} {...register("brideName")} />
         </Field>
-        <Field label="Damat Adı">
-          <input
-            className={inputClass}
-            value={draft.groomName}
-            onChange={(e) => onChange({ groomName: e.target.value })}
-          />
+        <Field label="Bəyin Adı" error={errors.groomName?.message}>
+          <input className={inputClass} {...register("groomName")} />
         </Field>
-        <Field label="Düğün Tarihi">
-          <input
-            type="datetime-local"
-            className={inputClass}
-            value={draft.weddingDate}
-            onChange={(e) => onChange({ weddingDate: e.target.value })}
-          />
+        <Field label="Toy Tarixi" error={errors.weddingDate?.message}>
+          <input type="datetime-local" className={inputClass} {...register("weddingDate")} />
         </Field>
         <Field label="Dil">
-          <select
-            className={inputClass}
-            value={draft.language}
-            onChange={(e) => onChange({ language: e.target.value as "tr" | "en" })}
-          >
-            <option value="tr">Türkçe</option>
+          <select className={inputClass} {...register("language")}>
+            <option value="az">Azərbaycan</option>
             <option value="en">English</option>
           </select>
         </Field>
-        <Field label="Mekan Adı">
-          <input
-            className={inputClass}
-            value={draft.venueName}
-            onChange={(e) => onChange({ venueName: e.target.value })}
-          />
+        <Field label="Məkan Adı">
+          <input className={inputClass} {...register("venueName")} />
         </Field>
-        <Field label="Mekan Adresi">
-          <input
-            className={inputClass}
-            value={draft.venueAddress}
-            onChange={(e) => onChange({ venueAddress: e.target.value })}
-          />
+        <Field label="Məkan Ünvanı">
+          <input className={inputClass} {...register("venueAddress")} />
         </Field>
       </div>
 
-      <Field label="Hikayeniz">
-        <textarea
-          rows={4}
-          className={inputClass}
-          value={draft.storyText}
-          onChange={(e) => onChange({ storyText: e.target.value })}
-        />
+      <Field label="Hekayəniz">
+        <textarea rows={4} className={inputClass} {...register("storyText")} />
       </Field>
 
-      {customization && (customization.colors?.length || customization.fonts?.length) ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {customization.colors && customization.colors.length > 0 && (
-            <Field label="Renk">
-              <div className="flex gap-3">
-                {customization.colors.map((color) => (
-                  <button
-                    key={color}
-                    type="button"
-                    onClick={() => onChange({ primaryColor: color })}
-                    className={`h-9 w-9 rounded-full border-2 ${
-                      draft.primaryColor === color ? "border-ink" : "border-transparent"
-                    }`}
-                    style={{ backgroundColor: color }}
-                    aria-label={color}
-                  />
-                ))}
-              </div>
-            </Field>
-          )}
-          {customization.fonts && customization.fonts.length > 0 && (
-            <Field label="Font">
-              <select
-                className={inputClass}
-                value={draft.font}
-                onChange={(e) => onChange({ font: e.target.value })}
-              >
-                {customization.fonts.map((font) => (
-                  <option key={font} value={font}>
-                    {font}
-                  </option>
-                ))}
-              </select>
-            </Field>
-          )}
-        </div>
-      ) : null}
+      <div>
+        <h3 className="mb-2 font-medium text-ink">Fotolar</h3>
+        <PhotoUploader />
+      </div>
 
       <div>
-        <h3 className="mb-2 font-medium text-ink">Fotoğraflar</h3>
-        <input
-          type="file"
-          accept="image/*"
-          multiple
-          onChange={(e) => handlePhotoUpload(e.target.files)}
-          disabled={uploading}
-        />
-        {uploading && <p className="mt-2 text-sm text-ink/50">Yükleniyor...</p>}
-        {uploadError && <p className="mt-2 text-sm text-brand-600">{uploadError}</p>}
-        {draft.photos.length > 0 && (
-          <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-4">
-            {draft.photos.map((photo) => (
-              <div key={photo.id} className="group relative aspect-square overflow-hidden rounded-lg">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={photo.url} alt="" className="h-full w-full object-cover" />
-                <button
-                  type="button"
-                  onClick={() => removePhoto(photo)}
-                  className="absolute right-1 top-1 rounded-full bg-black/60 px-2 py-0.5 text-xs text-white opacity-0 transition group-hover:opacity-100"
-                >
-                  Sil
-                </button>
-              </div>
-            ))}
-          </div>
-        )}
+        <h3 className="mb-2 font-medium text-ink">Musiqi</h3>
+        <MusicUploader />
       </div>
+
+      <CustomizationPanel schema={theme?.publishedSchema as BuilderThemeSchema | null} />
 
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <h3 className="font-medium text-ink">Program (Timeline)</h3>
+          <h3 className="font-medium text-ink">Proqram (Timeline)</h3>
           <button type="button" onClick={addTimelineItem} className="text-sm text-brand-600">
-            + Ekle
+            + Əlavə et
           </button>
         </div>
         <div className="space-y-3">
-          {draft.timelineItems.map((item, index) => (
+          {timelineItems.map((item, index) => (
             <div key={index} className="grid grid-cols-1 gap-2 sm:grid-cols-[100px_1fr_1fr_auto]">
               <input
                 placeholder="Saat"
@@ -240,13 +137,13 @@ export function StepDetails({
                 onChange={(e) => updateTimelineItem(index, { time: e.target.value })}
               />
               <input
-                placeholder="Başlık"
+                placeholder="Başlıq"
                 className={inputClass}
                 value={item.title}
                 onChange={(e) => updateTimelineItem(index, { title: e.target.value })}
               />
               <input
-                placeholder="Açıklama (opsiyonel)"
+                placeholder="Açıqlama (istəyə bağlı)"
                 className={inputClass}
                 value={item.description ?? ""}
                 onChange={(e) => updateTimelineItem(index, { description: e.target.value })}
@@ -254,7 +151,7 @@ export function StepDetails({
               <button
                 type="button"
                 onClick={() => removeTimelineItem(index)}
-                className="text-sm text-ink/40 hover:text-brand-600"
+                className="text-sm text-ink/40 hover:text-blush-600"
               >
                 Sil
               </button>
@@ -265,22 +162,22 @@ export function StepDetails({
 
       <div>
         <div className="mb-2 flex items-center justify-between">
-          <h3 className="font-medium text-ink">Menü</h3>
+          <h3 className="font-medium text-ink">Menyu</h3>
           <button type="button" onClick={addMenuItem} className="text-sm text-brand-600">
-            + Ekle
+            + Əlavə et
           </button>
         </div>
         <div className="space-y-3">
-          {draft.menuItems.map((item, index) => (
+          {menuItems.map((item, index) => (
             <div key={index} className="grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto]">
               <input
-                placeholder="Kategori (ör. Ana Yemek)"
+                placeholder="Kateqoriya (məs. Əsas yemək)"
                 className={inputClass}
                 value={item.category}
                 onChange={(e) => updateMenuItem(index, { category: e.target.value })}
               />
               <input
-                placeholder="Ürün adı"
+                placeholder="Məhsulun adı"
                 className={inputClass}
                 value={item.name}
                 onChange={(e) => updateMenuItem(index, { name: e.target.value })}
@@ -288,7 +185,7 @@ export function StepDetails({
               <button
                 type="button"
                 onClick={() => removeMenuItem(index)}
-                className="text-sm text-ink/40 hover:text-brand-600"
+                className="text-sm text-ink/40 hover:text-blush-600"
               >
                 Sil
               </button>
@@ -296,6 +193,35 @@ export function StepDetails({
           ))}
         </div>
       </div>
-    </div>
+
+      <div>
+        <label className="flex items-center gap-2 text-sm font-medium text-ink">
+          <input type="checkbox" {...register("giftEnabled")} />
+          Hədiyyə / IBAN məlumatını göstər
+        </label>
+        {giftEnabledValue && (
+          <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <Field label="Hesab Sahibi">
+              <input className={inputClass} {...register("giftAccountHolder")} />
+            </Field>
+            <Field label="IBAN">
+              <input className={inputClass} {...register("giftIban")} />
+            </Field>
+          </div>
+        )}
+      </div>
+
+      <div className="flex justify-between">
+        <button type="button" onClick={() => setStep(1)} className="text-ink/50 hover:text-ink">
+          Geri
+        </button>
+        <button
+          type="submit"
+          className="rounded-full bg-brand-500 px-8 py-3 font-medium text-white transition hover:bg-brand-600"
+        >
+          Davam Et
+        </button>
+      </div>
+    </form>
   );
 }

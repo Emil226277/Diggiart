@@ -9,5 +9,5 @@ export function getPriceAmount() {
 }
 
 export function getPriceCurrency() {
-  return process.env.STRIPE_PRICE_CURRENCY ?? "try";
+  return process.env.STRIPE_PRICE_CURRENCY ?? "usd";
 }

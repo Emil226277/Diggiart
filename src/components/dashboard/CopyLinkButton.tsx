@@ -17,7 +17,7 @@ export function CopyLinkButton({ url }: { url: string }) {
       onClick={handleCopy}
       className="rounded-full border border-ink/15 px-5 py-2.5 text-sm font-medium hover:bg-ink/5"
     >
-      {copied ? "Kopyalandı!" : "Davetiye Linkini Kopyala"}
+      {copied ? "Kopyalandı!" : "Dəvətnamə Linkini Kopyala"}
     </button>
   );
 }

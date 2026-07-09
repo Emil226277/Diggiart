@@ -1,20 +1,20 @@
 import Link from "next/link";
 
 const included = [
-  "Sınırsız davetli linki",
-  "Tüm temalara erişim",
-  "RSVP yönetim paneli",
-  "Fotoğraf ve müzik yükleme",
+  "Limitsiz qonaq linki",
+  "Bütün temalara giriş",
+  "RSVP idarəetmə paneli",
+  "Foto və musiqi yükləmə",
 ];
 
 export function PricingCard({ formattedPrice }: { formattedPrice: string }) {
   return (
-    <section id="pricing" className="bg-brand-50 py-24">
+    <section id="pricing" className="bg-brand-gradient py-24">
       <div className="mx-auto max-w-md px-6">
-        <div className="rounded-3xl border border-brand-200 bg-white p-10 text-center shadow-sm">
-          <h2 className="font-serif text-2xl text-ink">Tek Fiyat</h2>
-          <p className="mt-4 font-serif text-5xl text-brand-600">{formattedPrice}</p>
-          <p className="mt-1 text-sm text-ink/50">Tek seferlik ödeme, gizli ücret yok</p>
+        <div className="rounded-3xl border border-white/60 bg-white/90 p-10 text-center shadow-xl shadow-brand-900/10 backdrop-blur-sm">
+          <h2 className="font-serif text-2xl text-ink">Tək Qiymət</h2>
+          <p className="mt-4 font-serif text-5xl text-brand-700">{formattedPrice}</p>
+          <p className="mt-1 text-sm text-ink/50">Tək dəfəlik ödəniş, gizli haqq yoxdur</p>
 
           <ul className="mt-8 space-y-3 text-left">
             {included.map((item) => (
@@ -29,9 +29,9 @@ export function PricingCard({ formattedPrice }: { formattedPrice: string }) {
 
           <Link
             href="/onboarding"
-            className="mt-8 block w-full rounded-full bg-brand-500 px-6 py-3.5 font-medium text-white transition hover:bg-brand-600"
+            className="mt-8 block w-full rounded-full bg-blush-400 px-6 py-3.5 font-medium text-brand-900 transition hover:bg-blush-300"
           >
-            Davetiyeni Oluştur
+            Dəvətnaməni Yarat
           </Link>
         </div>
       </div>

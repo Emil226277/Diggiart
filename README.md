@@ -7,9 +7,38 @@ self-host edilir.
 ## Proje yapısı
 
 - `/` — herkese açık ana sayfa
-- `/onboarding`, `/dashboard`, `/invite/[slug]` — müşteri tarafı
-- `/admin/themes` — admin tema yönetimi (detaylı blok editörü ayrı bir
-  aşamada eklenecek)
+- `/onboarding` — 4 adımlı müşteri sihirbazı (tema → bilgiler → önizle → öde).
+  Tüm adım verisi zustand ile sadece tarayıcıda tutulur; ödeme onaylanana
+  kadar veritabanına hiçbir şey yazılmaz. İlk 3 adım misafir olarak da
+  gezilebilir, hesap oluşturma/giriş sadece 4. adımda (ödemeden hemen önce)
+  istenir.
+- `/invite/[slug]` — yayınlanan davetiye: `ThemeRenderer` (admin builder'ın
+  ürettiği `publishedSchema`) + her temada ortak çalışan fonksiyonel
+  bölümler (geri sayım, takvime ekle, harita, program/menü, IBAN kopyala,
+  RSVP formu, müzik player)
+- `/dashboard` — davetiyelerim, RSVP tablosu + CSV export, link kopyalama +
+  QR kod, `/dashboard/[id]/edit` ile davetiyeyi güncelleme
+- `/admin/themes` — tema listesi
+- `/admin/themes/[id]/edit` — serbest sürükle-bırak tema builder'ı (bölümler,
+  elementler, canvas, sağ panel özellik editörü, undo/redo, otomatik kaydetme,
+  yayınlama)
+
+`ThemeRenderer` (`src/components/ThemeRenderer.tsx`) hem admin builder'ın
+önizlemesinde hem de müşteri tarafında (`editable=false` modda, `customStyles`
+override'ları ile) aynen kullanılır — tek bir saf render fonksiyonu.
+
+### Ödeme öncesi taslak veri akışı
+
+Onboarding'de toplanan tüm form verisi (isimler, tarih, timeline, menü, foto
+`storageKey`'leri, müzik, hediye/IBAN, renk-font özelleştirmeleri) ödeme
+başlatılırken `CheckoutDraft.payload` (Json) olarak DB'ye yazılır; Stripe
+metadata'sına sadece bu kaydın kısa `draftId`'si gider (Stripe metadata boyut
+sınırı nedeniyle tüm veriyi doğrudan taşımak mümkün değil). `checkout.session.completed`
+webhook'u bu taslağı okuyup gerçek `Invitation` + `TimelineItem` + `MenuItem`
++ `Photo` kayıtlarını tek bir transaction'da oluşturur, benzersiz bir slug
+atar (`gelin-damat`, çakışırsa `-2`, `-3` ...) ve taslağı tüketilmiş olarak
+işaretler. `/onboarding/success` sayfası bu işlemin tamamlanmasını kısa
+aralıklarla kontrol edip müşteriyi `/invite/[slug]`'a yönlendirir.
 
 ## Yerel geliştirme
 
@@ -50,7 +79,7 @@ self-host edilir.
    Seed sonrası oluşan hesaplar:
    - Admin: `admin@diggiart.local` / `admin12345`
    - Demo müşteri: `demo@diggiart.local` / `demo12345`
-   - Demo davetiye: `/invite/elif-ve-kaan`
+   - Demo davetiye: `/invite/sebine-ve-orxan`
 
 5. Dev server'ı başlatın:
 
@@ -59,6 +88,31 @@ self-host edilir.
    ```
 
    `http://localhost:3000` üzerinden erişin.
+
+## Cloudflare R2 quraşdırılması (fayl yükləmə üçün)
+
+Foto/musiqi yükləmə (onboarding, dashboard, admin builder) R2-yə bağlıdır.
+`.env`-də placeholder dəyərlər qaldığı müddətcə server bunu aşkarlayıb
+aydın bir xəta mesajı qaytarır — real yükləmə üçün pulsuz bir Cloudflare
+hesabı ilə bunu quraşdırın:
+
+1. https://dash.cloudflare.com/ ünvanında hesab yaradın (və ya daxil olun)
+2. Sol menyudan **R2** bölməsinə keçin, **Create bucket** ilə yeni bucket
+   yaradın (məs. `diggiart-uploads`)
+3. **R2 → Manage API tokens → Create API token** ilə "Object Read & Write"
+   icazəli bir token yaradın; verilən `Access Key ID` və `Secret Access Key`
+   dəyərlərini qeyd edin
+4. Bucket ayarlarında **Public access**-i aktivləşdirib (və ya öz domenizi
+   bağlayıb) `pub-....r2.dev` formatlı public URL-i əldə edin
+5. `.env`-i doldurun:
+   ```
+   R2_ACCOUNT_ID=<Cloudflare hesab ID-niz>
+   R2_ACCESS_KEY_ID=<addım 3-dəki Access Key ID>
+   R2_SECRET_ACCESS_KEY=<addım 3-dəki Secret Access Key>
+   R2_BUCKET_NAME=diggiart-uploads
+   R2_PUBLIC_HOSTNAME=pub-xxxxxxxx.r2.dev
+   ```
+6. Dev server-i yenidən başladın (`npm run dev`)
 
 ## Stripe webhook'u yerel test etme
 

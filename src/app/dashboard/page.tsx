@@ -6,8 +6,8 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 
 const statusLabel: Record<string, string> = {
-  draft: "Taslak",
-  published: "Yayında",
+  draft: "Qaralama",
+  published: "Dərc olunub",
 };
 
 export default async function DashboardPage() {
@@ -26,17 +26,17 @@ export default async function DashboardPage() {
   return (
     <main className="mx-auto min-h-screen max-w-4xl px-6 py-12">
       <div className="mb-8 flex items-center justify-between">
-        <h1 className="font-serif text-3xl text-ink">Davetiyelerim</h1>
+        <h1 className="font-serif text-3xl text-ink">Dəvətnamələrim</h1>
         <Link
           href="/onboarding"
-          className="rounded-full bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600"
+          className="rounded-full bg-blush-400 px-5 py-2.5 text-sm font-medium text-brand-900 hover:bg-blush-300"
         >
-          + Yeni Davetiye
+          + Yeni Dəvətnamə
         </Link>
       </div>
 
       {invitations.length === 0 ? (
-        <p className="text-ink/60">Henüz bir davetiye oluşturmadınız.</p>
+        <p className="text-ink/60">Hələ bir dəvətnamə yaratmamısınız.</p>
       ) : (
         <div className="space-y-4">
           {invitations.map((inv) => (
@@ -61,30 +61,19 @@ export default async function DashboardPage() {
                 </p>
               </div>
               <div className="flex gap-3">
-                {inv.status === "draft" ? (
-                  <Link
-                    href={`/onboarding?invitationId=${inv.id}`}
-                    className="rounded-full border border-ink/15 px-4 py-2 text-sm hover:bg-ink/5"
-                  >
-                    Devam Et
-                  </Link>
-                ) : (
-                  <>
-                    <Link
-                      href={`/invite/${inv.slug}`}
-                      target="_blank"
-                      className="rounded-full border border-ink/15 px-4 py-2 text-sm hover:bg-ink/5"
-                    >
-                      Görüntüle
-                    </Link>
-                    <Link
-                      href={`/dashboard/${inv.id}`}
-                      className="rounded-full bg-brand-500 px-4 py-2 text-sm text-white hover:bg-brand-600"
-                    >
-                      RSVP&apos;ler
-                    </Link>
-                  </>
-                )}
+                <Link
+                  href={`/invite/${inv.slug}`}
+                  target="_blank"
+                  className="rounded-full border border-ink/15 px-4 py-2 text-sm hover:bg-ink/5"
+                >
+                  Bax
+                </Link>
+                <Link
+                  href={`/dashboard/${inv.id}`}
+                  className="rounded-full bg-brand-700 px-4 py-2 text-sm text-white hover:bg-brand-800"
+                >
+                  İdarə Et
+                </Link>
               </div>
             </div>
           ))}

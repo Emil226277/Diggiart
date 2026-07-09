@@ -5,40 +5,35 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { z } from "zod";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
-import { getR2Client, getR2BucketName, getPublicUrl } from "@/lib/r2";
-
-const ALLOWED_CONTENT_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/gif",
-  "video/mp4",
-  "video/quicktime",
-  "audio/mpeg",
-  "audio/mp4",
-  "audio/wav",
-];
+import { getR2Client, getR2BucketName, getPublicUrl, isR2Configured } from "@/lib/r2";
+import { ALLOWED_UPLOAD_CONTENT_TYPES, sanitizeFileName } from "@/lib/upload-shared";
 
 const presignSchema = z.object({
   fileName: z.string().min(1),
-  contentType: z.enum(ALLOWED_CONTENT_TYPES as [string, ...string[]]),
+  contentType: z.enum(ALLOWED_UPLOAD_CONTENT_TYPES),
   invitationId: z.string().min(1),
 });
-
-function sanitizeFileName(fileName: string) {
-  return fileName.replace(/[^a-zA-Z0-9.\-_]/g, "_").slice(-100);
-}
 
 export async function POST(request: Request) {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) {
-    return NextResponse.json({ error: "Yetkisiz erişim" }, { status: 401 });
+    return NextResponse.json({ error: "İcazəsiz giriş" }, { status: 401 });
+  }
+
+  if (!isR2Configured()) {
+    return NextResponse.json(
+      {
+        error:
+          "Fayl yükləmə xidməti (Cloudflare R2) konfiqurasiya olunmayıb. Administrator .env faylında R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY və R2_BUCKET_NAME dəyərlərini real Cloudflare R2 açarları ilə doldurmalıdır.",
+      },
+      { status: 503 },
+    );
   }
 
   const body = await request.json();
   const parsed = presignSchema.safeParse(body);
   if (!parsed.success) {
-    return NextResponse.json({ error: "Geçersiz istek" }, { status: 400 });
+    return NextResponse.json({ error: "Yanlış sorğu" }, { status: 400 });
   }
 
   const { fileName, contentType, invitationId } = parsed.data;

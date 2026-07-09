@@ -1,4 +1,4 @@
-// Diggiart — dijital düğün davetiyesi platformu
+// Diggiart — rəqəmsal toy dəvətnaməsi platforması
 // Prisma schema
 
 generator client {
@@ -23,9 +23,10 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
-  accounts    Account[]
-  sessions    Session[]
-  invitations Invitation[]
+  accounts       Account[]
+  sessions       Session[]
+  invitations    Invitation[]
+  checkoutDrafts CheckoutDraft[]
 
   @@map("users")
 }
@@ -71,7 +72,7 @@ model VerificationToken {
   @@map("verification_tokens")
 }
 
-// ============ TEMALAR ============
+// ============ MÖVZULAR ============
 
 enum ThemeStatus {
   draft
@@ -85,9 +86,9 @@ model Theme {
   slug             String      @unique
   status           ThemeStatus @default(draft)
   thumbnailUrl     String?
-  // Editable draft schema — admin builder bunun üzerinde çalışır.
+  // Redaktə oluna bilən qaralama sxem — admin builder bunun üzərində işləyir.
   schema           Json
-  // Yayınlanan, müşteri tarafında render edilen değişmez sürüm.
+  // Dərc olunmuş, müştəri tərəfində render edilən dəyişməz versiya.
   publishedSchema  Json?
   createdAt        DateTime    @default(now())
   updatedAt        DateTime    @updatedAt
@@ -97,7 +98,7 @@ model Theme {
   @@map("themes")
 }
 
-// ============ DAVETİYE ============
+// ============ DƏVƏTNAMƏ ============
 
 enum InvitationStatus {
   draft
@@ -105,8 +106,14 @@ enum InvitationStatus {
 }
 
 enum InvitationLanguage {
-  tr
+  az
   en
+}
+
+enum GalleryLayout {
+  grid
+  slider
+  polaroid
 }
 
 model Invitation {
@@ -121,9 +128,21 @@ model Invitation {
   venueName      String?
   venueAddress   String?
   storyText      String?            @db.Text
-  language       InvitationLanguage @default(tr)
-  // Admin'in izin verdiği renk/font vb. seçeneklerin seçilmiş değerleri.
+  language       InvitationLanguage @default(az)
+  // Müştərinin fərdiləşdirdiyi elementlər — { [elementId]: { color?, fontFamily? } }
   customStyles   Json?
+
+  musicUrl          String?
+  giftEnabled       Boolean @default(false)
+  giftIban          String?
+  giftAccountHolder String?
+
+  // /invite səhifəsində funksional bölmələrin ayrıca aç/bağla vəziyyəti —
+  // məlumat mövcud olsa belə, müştəri bölməni gizli saxlaya bilər.
+  timelineEnabled Boolean       @default(true)
+  menuEnabled     Boolean       @default(true)
+  mapEnabled      Boolean       @default(true)
+  galleryLayout   GalleryLayout @default(grid)
 
   status         InvitationStatus   @default(draft)
   stripePaymentId String?
@@ -199,4 +218,23 @@ model Rsvp {
 
   @@index([invitationId])
   @@map("rsvps")
+}
+
+// ============ ÖDƏNİŞDƏN ƏVVƏLKİ TASLAQ MƏLUMAT ============
+
+// Onboarding zamanı toplanan bütün forma məlumatı, ödənişdən əvvəl Invitation
+// yaradılmadan burada müvəqqəti saxlanılır. Stripe metadata-sına yalnız
+// bu qeydin id-si (draftId) yazılır — checkout.session.completed
+// webhook-unda payload oxunub əsl Invitation qeydləri yaradılır.
+model CheckoutDraft {
+  id                  String    @id @default(cuid())
+  userId              String
+  payload             Json
+  consumedInvitationId String?
+  createdAt           DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("checkout_drafts")
 }

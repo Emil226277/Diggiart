@@ -47,7 +47,7 @@ export async function sendEmail(input: SendEmailInput) {
       await sendWithResend(input);
     }
   } catch (error) {
-    console.error("E-posta gönderilemedi:", error);
+    console.error("E-poçt göndərilə bilmədi:", error);
   }
 }
 
@@ -61,13 +61,13 @@ export function publishedInvitationEmail({
   inviteUrl: string;
 }) {
   return {
-    subject: "Davetiyeniz yayında! 🎉",
+    subject: "Dəvətnaməniz dərc olundu! 🎉",
     html: `
       <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
-        <h1 style="color:#c94a5c;">Tebrikler ${brideName} &amp; ${groomName}!</h1>
-        <p>Ödemeniz alındı ve davetiyeniz yayınlandı. Aşağıdaki linkten davetiyenize ulaşabilir, davetlilerinizle paylaşabilirsiniz:</p>
+        <h1 style="color:#c94a5c;">Təbriklər ${brideName} &amp; ${groomName}!</h1>
+        <p>Ödənişiniz alındı və dəvətnaməniz dərc olundu. Aşağıdakı linkdən dəvətnamənizə çata, qonaqlarınızla paylaşa bilərsiniz:</p>
         <p><a href="${inviteUrl}" style="color:#c94a5c;">${inviteUrl}</a></p>
-        <p>RSVP yanıtlarınızı dashboard üzerinden takip edebilirsiniz.</p>
+        <p>RSVP cavablarınızı dashboard üzərindən izləyə bilərsiniz.</p>
       </div>
     `,
   };
