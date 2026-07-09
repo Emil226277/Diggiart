@@ -43,14 +43,19 @@ export async function POST(request: Request) {
     sections: [createSectionFromType("hero", 0)],
   };
 
-  const theme = await prisma.theme.create({
-    data: {
-      name: parsed.data.name,
-      slug: slugify(parsed.data.name),
-      status: "draft",
-      schema: starterSchema as unknown as Prisma.InputJsonValue,
-    },
-  });
+  try {
+    const theme = await prisma.theme.create({
+      data: {
+        name: parsed.data.name,
+        slug: slugify(parsed.data.name),
+        status: "draft",
+        schema: starterSchema as unknown as Prisma.InputJsonValue,
+      },
+    });
 
-  return NextResponse.json(theme, { status: 201 });
+    return NextResponse.json(theme, { status: 201 });
+  } catch (error) {
+    console.error("Tema yaradıla bilmədi:", error);
+    return NextResponse.json({ error: "Tema yaradıla bilmədi. Yenidən cəhd edin." }, { status: 500 });
+  }
 }
