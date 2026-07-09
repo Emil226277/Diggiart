@@ -24,11 +24,14 @@ export function Features() {
         <h2 className="font-serif text-3xl text-ink sm:text-4xl">Nələr daxildir</h2>
       </div>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {features.map((feature) => (
+        {features.map((feature, i) => (
           <div
             key={feature.title}
-            className="rounded-2xl border border-ink/10 bg-white p-6 shadow-sm"
+            className="rounded-2xl border border-ink/10 bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
           >
+            <span className="mb-4 flex h-9 w-9 items-center justify-center rounded-full bg-blush-100 font-serif text-sm text-blush-600">
+              {i + 1}
+            </span>
             <h3 className="mb-2 font-serif text-lg text-ink">{feature.title}</h3>
             <p className="text-sm text-ink/60">{feature.description}</p>
           </div>

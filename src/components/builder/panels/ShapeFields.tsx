@@ -24,6 +24,9 @@ export function ShapeFields({
           <option value="rectangle">Düzbucaqlı</option>
           <option value="circle">Dairə</option>
           <option value="line">Xətt</option>
+          <option value="triangle">Üçbucaq</option>
+          <option value="diamond">Romb</option>
+          <option value="arch">Tağ (Arch)</option>
         </select>
       </div>
       <div>

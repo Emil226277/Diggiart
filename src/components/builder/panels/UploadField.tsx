@@ -26,8 +26,8 @@ export function UploadField({
     try {
       const { publicUrl } = await uploadThemeAssetToR2(file, themeId);
       onChange(publicUrl);
-    } catch {
-      setError("Yükləmə uğursuz oldu");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Yükləmə uğursuz oldu");
     } finally {
       setUploading(false);
     }
@@ -61,7 +61,7 @@ export function UploadField({
           {uploading ? "Yüklənir..." : value ? "Dəyişdir" : "Yüklə"}
         </button>
       </div>
-      {error && <p className="mt-1 text-xs text-brand-600">{error}</p>}
+      {error && <p className="mt-1 text-xs text-blush-600">{error}</p>}
 
       <input
         type="text"

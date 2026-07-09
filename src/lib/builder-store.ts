@@ -53,7 +53,7 @@ export interface BuilderState {
   toggleSectionVisibility: (sectionId: string) => void;
   duplicateSection: (sectionId: string) => void;
   removeSection: (sectionId: string) => void;
-  updateSection: (sectionId: string, patch: Partial<Pick<Section, "background" | "height">>) => void;
+  updateSection: (sectionId: string, patch: Partial<Pick<Section, "background" | "height" | "variant">>) => void;
 
   addElement: (sectionId: string, type: ElementType, position?: Partial<ElementPosition>) => string;
   updateElement: (sectionId: string, elementId: string, patch: ElementPatch) => void;

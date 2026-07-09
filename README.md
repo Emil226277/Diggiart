@@ -89,6 +89,31 @@ aralıklarla kontrol edip müşteriyi `/invite/[slug]`'a yönlendirir.
 
    `http://localhost:3000` üzerinden erişin.
 
+## Cloudflare R2 quraşdırılması (fayl yükləmə üçün)
+
+Foto/musiqi yükləmə (onboarding, dashboard, admin builder) R2-yə bağlıdır.
+`.env`-də placeholder dəyərlər qaldığı müddətcə server bunu aşkarlayıb
+aydın bir xəta mesajı qaytarır — real yükləmə üçün pulsuz bir Cloudflare
+hesabı ilə bunu quraşdırın:
+
+1. https://dash.cloudflare.com/ ünvanında hesab yaradın (və ya daxil olun)
+2. Sol menyudan **R2** bölməsinə keçin, **Create bucket** ilə yeni bucket
+   yaradın (məs. `diggiart-uploads`)
+3. **R2 → Manage API tokens → Create API token** ilə "Object Read & Write"
+   icazəli bir token yaradın; verilən `Access Key ID` və `Secret Access Key`
+   dəyərlərini qeyd edin
+4. Bucket ayarlarında **Public access**-i aktivləşdirib (və ya öz domenizi
+   bağlayıb) `pub-....r2.dev` formatlı public URL-i əldə edin
+5. `.env`-i doldurun:
+   ```
+   R2_ACCOUNT_ID=<Cloudflare hesab ID-niz>
+   R2_ACCESS_KEY_ID=<addım 3-dəki Access Key ID>
+   R2_SECRET_ACCESS_KEY=<addım 3-dəki Secret Access Key>
+   R2_BUCKET_NAME=diggiart-uploads
+   R2_PUBLIC_HOSTNAME=pub-xxxxxxxx.r2.dev
+   ```
+6. Dev server-i yenidən başladın (`npm run dev`)
+
 ## Stripe webhook'u yerel test etme
 
 ```bash

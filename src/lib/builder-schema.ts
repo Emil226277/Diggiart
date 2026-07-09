@@ -66,7 +66,7 @@ export const elementStyleSchema = z
     opacity: z.number().optional(),
     objectFit: z.enum(["cover", "contain", "fill"]).optional(),
     // shape
-    shapeType: z.enum(["rectangle", "circle", "line"]).optional(),
+    shapeType: z.enum(["rectangle", "circle", "line", "triangle", "diamond", "arch"]).optional(),
     fill: z.string().optional(),
     strokeColor: z.string().optional(),
     strokeWidth: z.number().optional(),
@@ -120,8 +120,27 @@ export const sectionSchema = z.object({
   background: sectionBackgroundSchema.default({ type: "color", value: "#ffffff" }),
   height: z.string().default("100vh"),
   elements: z.array(elementSchema).default([]),
+  // Yalnız "countdown" və "timeline" tipli bölmələr üçün: /invite səhifəsindəki
+  // funksional widget-in hansı hazır dizaynla göstəriləcəyini seçir
+  // (bax: COUNTDOWN_VARIANTS / TIMELINE_VARIANTS).
+  variant: z.string().optional(),
 });
 export type Section = z.infer<typeof sectionSchema>;
+
+export const COUNTDOWN_VARIANTS = ["cards", "minimal", "circles"] as const;
+export type CountdownVariant = (typeof COUNTDOWN_VARIANTS)[number];
+export const COUNTDOWN_VARIANT_LABELS: Record<CountdownVariant, string> = {
+  cards: "Kartlar",
+  minimal: "Minimal",
+  circles: "Dairələr",
+};
+
+export const TIMELINE_VARIANTS = ["line", "cards"] as const;
+export type TimelineVariant = (typeof TIMELINE_VARIANTS)[number];
+export const TIMELINE_VARIANT_LABELS: Record<TimelineVariant, string> = {
+  line: "Xətt",
+  cards: "Kartlar",
+};
 
 export const builderThemeSchema = z.object({
   version: z.literal(1).default(1),
@@ -249,10 +268,34 @@ export function createSectionFromType(type: SectionType, order: number): Section
         textElement("groomName", "Bəy", 460, 100, 300, 48),
       ];
       break;
-    case "countdown":
+    case "countdown": {
       base.height = "40vh";
-      base.elements = [textElement(null, "Geri Sayım", 120, 80, 600, 32)];
+      base.variant = "cards";
+      const unitLabels = ["Gün", "Saat", "Dəqiqə", "Saniyə"];
+      const unitElements = unitLabels.flatMap((label, i) => {
+        const x = 120 + i * 150;
+        return [
+          textElement(null, "00", x, 130, 120, 48),
+          textElement(null, label, x, 190, 120, 16),
+        ];
+      });
+      base.elements = [
+        textElement("weddingDate", "Böyük Günə Qalan Vaxt", 120, 60, 600, 28),
+        ...unitElements,
+      ];
       break;
+    }
+    case "timeline": {
+      base.height = "60vh";
+      base.variant = "line";
+      base.elements = [
+        textElement(null, "Proqram", 120, 60, 600, 32),
+        textElement(null, "18:00 — Qarşılama", 120, 140, 500, 22),
+        textElement(null, "19:00 — Nikah mərasimi", 120, 180, 500, 22),
+        textElement(null, "20:00 — Şam yeməyi", 120, 220, 500, 22),
+      ];
+      break;
+    }
     case "footer":
       base.height = "30vh";
       base.elements = [

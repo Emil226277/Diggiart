@@ -105,7 +105,7 @@ export function RsvpForm({ slug }: { slug: string }) {
             className="w-full rounded-lg border border-ink/15 px-4 py-2.5 outline-none focus:border-brand-500"
           />
           {status === "error" && (
-            <p className="text-sm text-brand-600">Xəta baş verdi, yenidən cəhd edin.</p>
+            <p className="text-sm text-blush-600">Xəta baş verdi, yenidən cəhd edin.</p>
           )}
           <button
             type="submit"

@@ -17,7 +17,7 @@ function Field({ label, error, children }: { label: string; error?: string; chil
     <div>
       <label className="mb-1 block text-sm text-ink/70">{label}</label>
       {children}
-      {error && <p className="mt-1 text-xs text-brand-600">{error}</p>}
+      {error && <p className="mt-1 text-xs text-blush-600">{error}</p>}
     </div>
   );
 }
@@ -151,7 +151,7 @@ export function StepDetails() {
               <button
                 type="button"
                 onClick={() => removeTimelineItem(index)}
-                className="text-sm text-ink/40 hover:text-brand-600"
+                className="text-sm text-ink/40 hover:text-blush-600"
               >
                 Sil
               </button>
@@ -185,7 +185,7 @@ export function StepDetails() {
               <button
                 type="button"
                 onClick={() => removeMenuItem(index)}
-                className="text-sm text-ink/40 hover:text-brand-600"
+                className="text-sm text-ink/40 hover:text-blush-600"
               >
                 Sil
               </button>

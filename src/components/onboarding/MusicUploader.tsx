@@ -19,8 +19,8 @@ export function MusicUploader() {
     try {
       const { publicUrl } = await uploadOnboardingAssetToR2(file, draftToken);
       updateDetails({ musicUrl: publicUrl });
-    } catch {
-      setError("Yükləmə uğursuz oldu");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Yükləmə uğursuz oldu");
     } finally {
       setUploading(false);
     }
@@ -34,7 +34,7 @@ export function MusicUploader() {
           <button
             type="button"
             onClick={() => updateDetails({ musicUrl: "" })}
-            className="rounded-full p-1.5 text-ink/40 hover:bg-ink/5 hover:text-brand-600"
+            className="rounded-full p-1.5 text-ink/40 hover:bg-ink/5 hover:text-blush-600"
           >
             <X size={16} />
           </button>
@@ -48,7 +48,7 @@ export function MusicUploader() {
         />
       )}
       {uploading && <p className="mt-2 text-sm text-ink/50">Yüklənir...</p>}
-      {error && <p className="mt-2 text-sm text-brand-600">{error}</p>}
+      {error && <p className="mt-2 text-sm text-blush-600">{error}</p>}
     </div>
   );
 }

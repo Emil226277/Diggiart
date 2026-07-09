@@ -26,6 +26,50 @@ export function ShapeElementContent({ element }: { element: ThemeElement }) {
     );
   }
 
+  if (shapeType === "triangle") {
+    return (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          backgroundColor: style.fill ?? "#c94a5c",
+          clipPath: "polygon(50% 0%, 0% 100%, 100% 100%)",
+          opacity: style.opacity,
+        }}
+      />
+    );
+  }
+
+  if (shapeType === "diamond") {
+    return (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          backgroundColor: style.fill ?? "#c94a5c",
+          border: style.strokeWidth ? `${style.strokeWidth}px solid ${style.strokeColor ?? "#2b2320"}` : undefined,
+          clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)",
+          opacity: style.opacity,
+        }}
+      />
+    );
+  }
+
+  if (shapeType === "arch") {
+    return (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          backgroundColor: style.fill ?? "#c94a5c",
+          border: style.strokeWidth ? `${style.strokeWidth}px solid ${style.strokeColor ?? "#2b2320"}` : undefined,
+          borderRadius: "50% 50% 0 0 / 100% 100% 0 0",
+          opacity: style.opacity,
+        }}
+      />
+    );
+  }
+
   return (
     <div
       style={{

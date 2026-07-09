@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { ThemeRenderer } from "@/components/ThemeRenderer";
+import { ScaledCanvas } from "@/components/ScaledCanvas";
 import { parseBuilderThemeSchema, type BuilderThemeSchema } from "@/lib/builder-schema";
-import type { DeviceView } from "@/lib/canvas";
+import { DESKTOP_CANVAS_WIDTH, type DeviceView } from "@/lib/canvas";
 
 export default function ThemePreviewPage() {
   const params = useParams<{ id: string }>();
@@ -40,7 +40,12 @@ export default function ThemePreviewPage() {
 
   return (
     <div className="min-h-screen overflow-x-auto bg-ink/10 py-8">
-      <ThemeRenderer schema={schema} editable={false} device={device} className="mx-auto shadow-xl" />
+      <div
+        className="mx-auto overflow-hidden rounded-lg shadow-xl transition-[width] duration-300"
+        style={{ width: device === "mobile" ? 390 : DESKTOP_CANVAS_WIDTH, maxWidth: "100%" }}
+      >
+        <ScaledCanvas schema={schema} editable={false} />
+      </div>
     </div>
   );
 }

@@ -42,7 +42,7 @@ export function ElementEditor({ sectionId, element }: { sectionId: string; eleme
             type="button"
             title="Sil"
             onClick={() => removeElement(sectionId, element.id)}
-            className="rounded-md p-1.5 text-brand-600 hover:bg-brand-50"
+            className="rounded-md p-1.5 text-blush-600 hover:bg-blush-50"
           >
             <Trash2 size={14} />
           </button>

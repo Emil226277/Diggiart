@@ -110,7 +110,7 @@ export function RsvpTable({
                   <td className="px-4 py-3">{r.guestName}</td>
                   <td className="px-4 py-3">{r.phone ?? "—"}</td>
                   <td className="px-4 py-3">
-                    <span className={r.attending ? "text-green-600" : "text-brand-600"}>
+                    <span className={r.attending ? "text-green-600" : "text-blush-600"}>
                       {r.attending ? "İştirak edir" : "İştirak etmir"}
                     </span>
                   </td>

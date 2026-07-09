@@ -2,8 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { getPublicUrl } from "@/lib/r2";
-import { ThemeRenderer } from "@/components/ThemeRenderer";
-import { parseBuilderThemeSchema } from "@/lib/builder-schema";
+import { ScaledCanvas } from "@/components/ScaledCanvas";
+import { parseBuilderThemeSchema, type CountdownVariant, type TimelineVariant } from "@/lib/builder-schema";
 import { mapInvitationToBoundData } from "@/lib/invitation-data";
 import { CountdownWidget } from "@/components/invite/CountdownWidget";
 import { TimelineWidget } from "@/components/invite/TimelineWidget";
@@ -71,11 +71,16 @@ export default async function InvitePage({ params }: { params: { slug: string } 
     { color?: string; fontFamily?: string }
   >;
 
+  const countdownVariant = (schema.sections.find((s) => s.type === "countdown" && !s.hidden)
+    ?.variant ?? "cards") as CountdownVariant;
+  const timelineVariant = (schema.sections.find((s) => s.type === "timeline" && !s.hidden)
+    ?.variant ?? "line") as TimelineVariant;
+
   return (
     <>
-      <ThemeRenderer schema={schema} data={boundData} customStyles={customStyles} editable={false} />
+      <ScaledCanvas schema={schema} data={boundData} customStyles={customStyles} editable={false} />
 
-      <CountdownWidget weddingDate={invitation.weddingDate} />
+      <CountdownWidget weddingDate={invitation.weddingDate} variant={countdownVariant} />
 
       <div className="bg-cream px-6 pb-12 text-center">
         <AddToCalendarButton
@@ -86,7 +91,7 @@ export default async function InvitePage({ params }: { params: { slug: string } 
         />
       </div>
 
-      <TimelineWidget items={invitation.timelineItems} />
+      <TimelineWidget items={invitation.timelineItems} variant={timelineVariant} />
       <MenuWidget items={invitation.menuItems} />
 
       {invitation.venueAddress && (

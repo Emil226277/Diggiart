@@ -93,11 +93,11 @@ function InlineAuth() {
           onChange={(e) => setPassword(e.target.value)}
           className={inputClass}
         />
-        {error && <p className="text-sm text-brand-600">{error}</p>}
+        {error && <p className="text-sm text-blush-600">{error}</p>}
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-full bg-brand-500 px-6 py-3 font-medium text-white transition hover:bg-brand-600 disabled:opacity-60"
+          className="w-full rounded-full bg-brand-700 px-6 py-3 font-medium text-white transition hover:bg-brand-800 disabled:opacity-60"
         >
           {loading ? "Gözləyin..." : mode === "register" ? "Qeydiyyatdan Keç və Davam Et" : "Daxil Ol və Davam Et"}
         </button>
@@ -151,8 +151,8 @@ export function StepPayment({ formattedPrice }: { formattedPrice: string }) {
             Ödənişiniz tamamlandıqda dəvətnaməniz avtomatik olaraq dərc olunacaq və sizə xüsusi
             link e-poçt vasitəsilə göndəriləcək.
           </p>
-          <p className="mb-8 font-serif text-4xl text-brand-600">{formattedPrice}</p>
-          {error && <p className="mb-4 text-sm text-brand-600">{error}</p>}
+          <p className="mb-8 font-serif text-4xl text-brand-700">{formattedPrice}</p>
+          {error && <p className="mb-4 text-sm text-blush-600">{error}</p>}
           <button
             type="button"
             onClick={handlePay}

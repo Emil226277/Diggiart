@@ -2,7 +2,7 @@
 
 import { Monitor, Smartphone } from "lucide-react";
 import { useOnboardingStore } from "@/lib/onboarding-store";
-import { ThemeRenderer } from "@/components/ThemeRenderer";
+import { ScaledCanvas } from "@/components/ScaledCanvas";
 import type { BuilderThemeSchema } from "@/lib/builder-schema";
 import { mapInvitationToBoundData } from "@/lib/invitation-data";
 
@@ -63,14 +63,12 @@ export function StepPreview() {
 
       <div className="overflow-auto rounded-2xl border border-ink/10 bg-ink/5 p-6">
         {schema ? (
-          <ThemeRenderer
-            schema={schema}
-            data={boundData}
-            customStyles={customStyles}
-            editable={false}
-            device={device}
-            className="mx-auto shadow-xl"
-          />
+          <div
+            className="mx-auto overflow-hidden rounded-lg shadow-xl transition-[width] duration-300"
+            style={{ width: device === "mobile" ? 390 : "100%", maxWidth: "100%" }}
+          >
+            <ScaledCanvas schema={schema} data={boundData} customStyles={customStyles} editable={false} />
+          </div>
         ) : (
           <p className="py-20 text-center text-ink/50">Bu tema üçün önbaxış sxemi tapılmadı.</p>
         )}

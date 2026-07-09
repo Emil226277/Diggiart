@@ -1,12 +1,15 @@
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 
 export function Footer() {
   return (
     <footer className="border-t border-ink/10 bg-ink py-12 text-cream/70">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-6 sm:flex-row">
         <div>
-          <span className="font-serif text-xl text-cream">Diggiart</span>
-          <p className="mt-1 text-sm">Rəqəmsal toy dəvətnamələri.</p>
+          <span className="text-[1.4rem]">
+            <Logo tone="cream" />
+          </span>
+          <p className="mt-2 text-sm">Rəqəmsal toy dəvətnamələri.</p>
         </div>
         <div className="flex gap-6 text-sm">
           <a href="#themes" className="hover:text-cream">Temalar</a>

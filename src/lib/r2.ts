@@ -1,5 +1,28 @@
 import { S3Client } from "@aws-sdk/client-s3";
 
+const REQUIRED_ENV_VARS = [
+  "R2_ACCOUNT_ID",
+  "R2_ACCESS_KEY_ID",
+  "R2_SECRET_ACCESS_KEY",
+  "R2_BUCKET_NAME",
+] as const;
+
+// .env.example-dəki placeholder dəyərlər — bunlar hələ real açarla
+// əvəzlənməyibsə R2 konfiqurasiya olunmamış sayılır.
+const PLACEHOLDER_VALUES = new Set([
+  "your_r2_account_id",
+  "your_r2_access_key_id",
+  "your_r2_secret_access_key",
+]);
+
+/** R2 üçün lazımi bütün env dəyişənləri real dəyərlərlə təyin olunubmu. */
+export function isR2Configured() {
+  return REQUIRED_ENV_VARS.every((name) => {
+    const value = process.env[name];
+    return Boolean(value) && !PLACEHOLDER_VALUES.has(value!);
+  });
+}
+
 function getEnv(name: string) {
   const value = process.env[name];
   if (!value) {

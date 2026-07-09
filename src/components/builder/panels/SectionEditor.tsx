@@ -2,6 +2,12 @@
 
 import { useBuilderStore } from "@/lib/builder-store";
 import type { Section } from "@/lib/builder-schema";
+import {
+  COUNTDOWN_VARIANTS,
+  COUNTDOWN_VARIANT_LABELS,
+  TIMELINE_VARIANTS,
+  TIMELINE_VARIANT_LABELS,
+} from "@/lib/builder-schema";
 import { UploadField } from "./UploadField";
 
 const inputClass =
@@ -16,8 +22,44 @@ const BACKGROUND_TYPE_LABELS: Record<"color" | "image" | "video", string> = {
 export function SectionEditor({ section }: { section: Section }) {
   const updateSection = useBuilderStore((s) => s.updateSection);
 
+  const variantOptions =
+    section.type === "countdown"
+      ? COUNTDOWN_VARIANTS.map((v) => ({ value: v, label: COUNTDOWN_VARIANT_LABELS[v] }))
+      : section.type === "timeline"
+        ? TIMELINE_VARIANTS.map((v) => ({ value: v, label: TIMELINE_VARIANT_LABELS[v] }))
+        : null;
+
   return (
     <div className="space-y-6">
+      {variantOptions && (
+        <div>
+          <h4 className="mb-2 text-xs font-medium uppercase tracking-wide text-ink/40">
+            Dizayn Variantı
+          </h4>
+          <p className="mb-2 text-xs text-ink/50">
+            {section.type === "countdown"
+              ? "Dəvətnamə səhifəsindəki canlı geri sayımın necə göstəriləcəyini seçin."
+              : "Dəvətnamə səhifəsindəki proqramın (timeline) necə göstəriləcəyini seçin."}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {variantOptions.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => updateSection(section.id, { variant: opt.value })}
+                className={`rounded-md border px-3 py-1.5 text-xs ${
+                  (section.variant ?? variantOptions[0].value) === opt.value
+                    ? "border-brand-500 bg-brand-50 text-brand-600"
+                    : "border-ink/15 text-ink/60 hover:bg-ink/5"
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div>
         <h3 className="mb-3 text-sm font-semibold text-ink">Bölmə Ayarları</h3>
         <label className="mb-1 block text-xs text-ink/50">Hündürlük (CSS: 100vh, 600px, auto...)</label>

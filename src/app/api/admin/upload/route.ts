@@ -4,7 +4,7 @@ import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { z } from "zod";
 import { requireAdminSession } from "@/lib/admin-auth";
-import { getR2Client, getR2BucketName, getPublicUrl } from "@/lib/r2";
+import { getR2Client, getR2BucketName, getPublicUrl, isR2Configured } from "@/lib/r2";
 import { ALLOWED_UPLOAD_CONTENT_TYPES, sanitizeFileName } from "@/lib/upload-shared";
 
 const presignSchema = z.object({
@@ -17,6 +17,16 @@ export async function POST(request: Request) {
   const session = await requireAdminSession();
   if (!session) {
     return NextResponse.json({ error: "İcazəsiz giriş" }, { status: 403 });
+  }
+
+  if (!isR2Configured()) {
+    return NextResponse.json(
+      {
+        error:
+          "Fayl yükləmə xidməti (Cloudflare R2) konfiqurasiya olunmayıb. .env faylında R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY və R2_BUCKET_NAME dəyərlərini real Cloudflare R2 açarları ilə doldurun.",
+      },
+      { status: 503 },
+    );
   }
 
   const body = await request.json();

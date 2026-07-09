@@ -138,7 +138,7 @@ export function Toolbar({ themeStatus }: { themeStatus: string }) {
       </button>
 
       <div className="ml-auto flex items-center gap-3">
-        {error && <span className="text-xs text-brand-600">{error}</span>}
+        {error && <span className="text-xs text-blush-600">{error}</span>}
         <span className="text-xs text-ink/40">
           {saving ? "Yadda saxlanılır..." : dirty ? "Yadda saxlanılmadı" : "Yadda saxlanıldı"}
         </span>

@@ -70,8 +70,8 @@ export function PhotoUploader() {
         const { storageKey, publicUrl } = await uploadOnboardingAssetToR2(file, draftToken);
         addPhoto({ storageKey, url: publicUrl });
       }
-    } catch {
-      setError("Yükləmə zamanı xəta baş verdi, yenidən cəhd edin.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Yükləmə zamanı xəta baş verdi, yenidən cəhd edin.");
     } finally {
       setUploading(false);
     }
@@ -95,7 +95,7 @@ export function PhotoUploader() {
         disabled={uploading}
       />
       {uploading && <p className="mt-2 text-sm text-ink/50">Yüklənir...</p>}
-      {error && <p className="mt-2 text-sm text-brand-600">{error}</p>}
+      {error && <p className="mt-2 text-sm text-blush-600">{error}</p>}
 
       {photos.length > 0 && (
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>

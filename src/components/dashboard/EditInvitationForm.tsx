@@ -264,7 +264,7 @@ export function EditInvitationForm({
             <button
               type="button"
               onClick={() => patch({ musicUrl: "" })}
-              className="rounded-full p-1.5 text-ink/40 hover:bg-ink/5 hover:text-brand-600"
+              className="rounded-full p-1.5 text-ink/40 hover:bg-ink/5 hover:text-blush-600"
             >
               <X size={16} />
             </button>
@@ -362,7 +362,7 @@ export function EditInvitationForm({
                 onClick={() =>
                   patch({ timelineItems: values.timelineItems.filter((_, i) => i !== index) })
                 }
-                className="text-sm text-ink/40 hover:text-brand-600"
+                className="text-sm text-ink/40 hover:text-blush-600"
               >
                 Sil
               </button>
@@ -400,7 +400,7 @@ export function EditInvitationForm({
               <button
                 type="button"
                 onClick={() => patch({ menuItems: values.menuItems.filter((_, i) => i !== index) })}
-                className="text-sm text-ink/40 hover:text-brand-600"
+                className="text-sm text-ink/40 hover:text-blush-600"
               >
                 Sil
               </button>
@@ -440,7 +440,7 @@ export function EditInvitationForm({
         )}
       </div>
 
-      {error && <p className="text-sm text-brand-600">{error}</p>}
+      {error && <p className="text-sm text-blush-600">{error}</p>}
 
       <div className="flex justify-end">
         <button

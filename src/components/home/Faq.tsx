@@ -29,7 +29,7 @@ export function Faq() {
             <details key={faq.q} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between font-medium text-ink">
                 {faq.q}
-                <span className="ml-4 text-brand-500 transition group-open:rotate-45">+</span>
+                <span className="ml-4 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-blush-100 text-blush-600 transition group-open:rotate-45">+</span>
               </summary>
               <p className="mt-3 text-sm text-ink/60">{faq.a}</p>
             </details>
