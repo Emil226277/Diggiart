@@ -110,6 +110,12 @@ enum InvitationLanguage {
   en
 }
 
+enum GalleryLayout {
+  grid
+  slider
+  polaroid
+}
+
 model Invitation {
   id             String             @id @default(cuid())
   userId         String
@@ -130,6 +136,13 @@ model Invitation {
   giftEnabled       Boolean @default(false)
   giftIban          String?
   giftAccountHolder String?
+
+  // /invite səhifəsində funksional bölmələrin ayrıca aç/bağla vəziyyəti —
+  // məlumat mövcud olsa belə, müştəri bölməni gizli saxlaya bilər.
+  timelineEnabled Boolean       @default(true)
+  menuEnabled     Boolean       @default(true)
+  mapEnabled      Boolean       @default(true)
+  galleryLayout   GalleryLayout @default(grid)
 
   status         InvitationStatus   @default(draft)
   stripePaymentId String?

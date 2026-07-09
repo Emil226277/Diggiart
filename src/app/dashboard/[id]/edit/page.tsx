@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -28,13 +27,9 @@ export default async function EditInvitationPage({ params }: { params: { id: str
   }
 
   return (
-    <main className="mx-auto min-h-screen max-w-3xl px-6 py-12">
-      <Link href={`/dashboard/${invitation.id}`} className="text-sm text-ink/50 hover:text-ink">
-        ← Geri
-      </Link>
-      <h1 className="mb-8 mt-4 font-serif text-3xl text-ink">Dəvətnaməni Redaktə Et</h1>
-
+    <main className="mx-auto min-h-screen max-w-6xl px-6 pb-16">
       <EditInvitationForm
+        coupleLabel={`${invitation.brideName} & ${invitation.groomName}`}
         invitation={{
           id: invitation.id,
           brideName: invitation.brideName,
@@ -59,6 +54,10 @@ export default async function EditInvitationPage({ params }: { params: { id: str
           })),
           menuItems: invitation.menuItems.map((m) => ({ category: m.category, name: m.name })),
           photos: invitation.photos.map((p) => ({ id: p.id, url: getPublicUrl(p.storageKey) })),
+          timelineEnabled: invitation.timelineEnabled,
+          menuEnabled: invitation.menuEnabled,
+          mapEnabled: invitation.mapEnabled,
+          galleryLayout: invitation.galleryLayout,
         }}
         themeSchema={parseBuilderThemeSchema(invitation.theme.publishedSchema)}
       />

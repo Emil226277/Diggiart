@@ -41,6 +41,10 @@ const updateSchema = z.object({
       }),
     )
     .optional(),
+  timelineEnabled: z.boolean().optional(),
+  menuEnabled: z.boolean().optional(),
+  mapEnabled: z.boolean().optional(),
+  galleryLayout: z.enum(["grid", "slider", "polaroid"]).optional(),
 });
 
 export async function GET(_request: Request, { params }: { params: { id: string } }) {

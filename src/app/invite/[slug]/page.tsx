@@ -13,6 +13,7 @@ import { AddToCalendarButton } from "@/components/invite/AddToCalendarButton";
 import { GiftCard } from "@/components/invite/GiftCard";
 import { RsvpForm } from "@/components/invite/RsvpForm";
 import { MusicPlayer } from "@/components/invite/MusicPlayer";
+import { PhotoGalleryWidget } from "@/components/invite/PhotoGalleryWidget";
 
 export const dynamic = "force-dynamic";
 
@@ -91,12 +92,19 @@ export default async function InvitePage({ params }: { params: { slug: string } 
         />
       </div>
 
-      <TimelineWidget items={invitation.timelineItems} variant={timelineVariant} />
-      <MenuWidget items={invitation.menuItems} />
+      {invitation.timelineEnabled && (
+        <TimelineWidget items={invitation.timelineItems} variant={timelineVariant} />
+      )}
+      {invitation.menuEnabled && <MenuWidget items={invitation.menuItems} />}
 
-      {invitation.venueAddress && (
+      {invitation.mapEnabled && invitation.venueAddress && (
         <MapEmbed venueName={invitation.venueName} venueAddress={invitation.venueAddress} />
       )}
+
+      <PhotoGalleryWidget
+        photos={invitation.photos.map((p) => ({ id: p.id, url: getPublicUrl(p.storageKey) }))}
+        layout={invitation.galleryLayout}
+      />
 
       {invitation.giftEnabled && invitation.giftIban && (
         <GiftCard iban={invitation.giftIban} accountHolder={invitation.giftAccountHolder} />
